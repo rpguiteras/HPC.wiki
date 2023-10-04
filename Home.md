@@ -1,1 +1,57 @@
-Welcome to the HPC wiki!
+Welcome to the ARE-HPC wiki. This page collects basic information on using ARE's node on the NCSU HPC cluster.
+
+# Getting started
+
+The two most important things to note when getting started are
+
+1. only faculty / PIs have automatic access. Students will need to request access through their advisor / PI, and this can take a little time. See [https://hpc.ncsu.edu/Accounts/GetAccess.php](https://hpc.ncsu.edu/Accounts/GetAccess.php)
+
+2. base storage on the cluster is fairly limited (1GB). There is a lot of "scratch" space (10TB per project), and you can link to OIT Research Storage (2TB for faculty by default), but this takes a little time and effort to set up. See [https://hpc.ncsu.edu/Accounts/GetAccess.php](https://hpc.ncsu.edu/Accounts/GetAccess.php)
+
+## Users unfamiliar with cluster computing
+
+If you are not so familiar with cluster computing, we recommend starting by working through OIT's excellent [Quick Start Tutorial](https://hpc.ncsu.edu/Guide/): [https://hpc.ncsu.edu/Guide/](https://hpc.ncsu.edu/Guide/)
+
+Before you do the tutorial, you will need to know some basic Linux. Here are some recommendations from OIT:
+
+* [recommended links for learning Linux](https://hpc.ncsu.edu/Documents/hpc_links.php#Linux), click the box to expand the learning paths, and choose a set of learning materials based on use case. 
+
+* [Linux tutorial](https://hpc.ncsu.edu/Documents/unixtut/).
+
+This tutorial may be sufficient for you to get up to speed. For a more thorough training module, see the [HPC Workshop](https://reporter.ncsu.edu/link/courseview?courseID=OIT-HPCHen-Basic&deptName=OIT) on REPORTER. This workshop starts with a review of basic Linux and continues through submitting parallel jobs. 
+
+OIT also has some [nice video tutorials on YouTube](https://www.youtube.com/@OITHPC/videos) 
+
+## Users with some experience with cluster computing
+
+If you are already familiar with cluster computing, linux, etc., you may want to skip to the "Links to more detailed information" section below.
+
+However, the OIT [Quick Start Tutorial](https://hpc.ncsu.edu/Guide/) and the REPORTER [HPC Workshop](https://reporter.ncsu.edu/link/courseview?courseID=OIT-HPCHen-Basic&deptName=OIT) referenced above are nice refreshers.
+
+# Links to more detailed information
+
+Overview from OIT: [Getting Started on Hazel](https://hpc.ncsu.edu/Documents/GetStarted.php)
+
+Specific topics
+
+1. [Basics (access, tutorials)](Basics)
+
+2. [Managing users](Managing-users)
+
+3. [Logging in](Logging-in)
+
+4. [Storage](Storage)
+
+5. [Managing files](Managing-files)
+
+6. [Software](Software)
+
+7. [Running jobs](Running-jobs)
+
+
+
+
+
+
+
+
