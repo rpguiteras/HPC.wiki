@@ -76,4 +76,5 @@ nohup stata-mp -b do code/logitfe-robustness-tabfig.do
 
 ## Parallel jobs in Stata
 
-See [Using parallel and cmd_list on HPC (Stata)](https://github.ncsu.edu/rpguiter/ARE-HPC/wiki/Using-parallel-and-cmd_list-on-HPC-(Stata)) on this wiki.
+See [Using parallel and cmd_list on HPC (Stata)](Using-parallel-and-cmd_list-on-HPC-(Stata)) on this wiki.
+
