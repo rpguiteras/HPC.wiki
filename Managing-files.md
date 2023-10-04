@@ -4,7 +4,7 @@ See HPC page: [https://hpc.ncsu.edu/Documents/CopyFiles.php](https://hpc.ncsu.ed
 
 ## File transfer to OIT Research Storage
 
-This is somewhat easier because you can mount this as a windows drive, you just have to be on the NCSU physical network (not wireless) or use the NCSU VPN.
+This is much easier because you can mount this as a windows drive, you just have to be on the NCSU physical network (not wireless) or use the NCSU VPN.
 
 https://research.oit.ncsu.edu/docs/storage/access/mount/windows/
 
@@ -41,4 +41,4 @@ See [https://hpc.ncsu.edu/Documents/CopyFiles.php#sftp](https://hpc.ncsu.edu/Doc
 
 # Mac
 
-Same.
+Have not tested with Mac.
