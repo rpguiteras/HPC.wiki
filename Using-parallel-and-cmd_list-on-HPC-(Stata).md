@@ -62,6 +62,26 @@ cmd_list run, parallel
 #BSUB -x
 ~~~~
 
+  However, you will have to wait longer in the HPC queue, since you will be asking for many cores to be available on one node (`-R span[hosts=1]`) and if you specify `-x` you will take the whole node.
+
+  It is also possible to allow your tasks to be assigned to different nodes. This should make your wait shorter. The HPC help has a couple of notes of caution about doing this:
+
+https://hpc.ncsu.edu/Documents/LSF.php#sample
+
+> Verify that an application can be run in distributed memory (across multiple nodes) before leaving out this [instruction that says only use one node].
+
+https://hpc.ncsu.edu/Documents/lsf_submit_faq.php#nprocs
+
+> Distributed memory jobs: If a program is documented to be able to run in distributed memory or to be using MPI, it may be run with many cores and distributed over several nodes. The optimal number of cores and nodes is highly dependent on not only the software but the problem size.
+
+The reasoning is explained at around 11:45 of this tutorial video: https://youtu.be/0kGMP3JJkSw?si=xhVtw8oeKfU75ooY&t=705
+
+However, because with `cmd_list` each instance of Stata is running completely independently, it should not be a problem if they are on different nodes. 
+
+To allow the tasks to be assigned to different nodes, use the `BSUB -R span[ptile=coresPerNode]`.
+
+See the discussion under "Script for specifying threads per MPI task for high core-count jobs" here: https://hpc.ncsu.edu/Documents/hybridjobs.php
+
   Here is the .csh file for the simple `cmd_list` example above:
 
 ~~~~
@@ -69,12 +89,11 @@ cmd_list run, parallel
 ## use *two* hashes (##) for comments
 ## one hash (#) will be read as a bsub parameter
 #BSUB -W 480                   ## maximum runtime (minutes)
-#BSUB -n 32                    ## number of cores (stata-mp has 4)
-#BSUB -R "span[hosts=1]"       ## all cores on same node
-#BSUB -x                       ## Per HPC QSG 6, use exclusive option
+#BSUB -n 32                    ## number of cores (each instance of stata-mp uses 4)
+#BSUB -R span[ptile=4]         ## use 4 cores for each thread (8 threads requested by parallel) 
+## ptile * number of instances requested by parallel needs to equal number of cores 
 #BSUB -J simulationTest        ## convenient name for .out and .err
 ##BSUB -R "rusage[mem=??GB]"   ## Specify maximum memory required
-
 #BSUB -o %J.out
 #BSUB -e %J.err
 
