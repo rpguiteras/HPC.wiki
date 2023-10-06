@@ -29,9 +29,9 @@ Note that all this is preliminary and could be incorrect, we are learning-by-doi
 
     [Template for creating an LSF batch script](https://hpc.ncsu.edu/Documents/lsf_template.php): https://hpc.ncsu.edu/Documents/lsf_template.php
 
-4. Figure out how many cores, how much memory, etc., you will need. Note that each instance of Stata-MP uses 4 cores, so to run 8 processes in parallel you will need 32 cores. This may affect which HPC node you can use, etc.
+4. Figure out how many cores, how much memory, etc., you will need. Note that each instance of ARE's Stata-MP uses 4 cores, so to run P processes in parallel you will need Px4 cores. This may affect which HPC node you can use, etc.
 
-5. Edit your do-file to use `parallel` or `cmd_list`. As a simple example using `cmd_list` to split up many versions of the same simulation with different parameters:
+5. Edit your do-file to use `parallel` or `cmd_list`. As a simple example using `cmd_list` to divide many versions of the same simulation with different parameters among 8 instances of Stata:
 
 ~~~~
 parallel initialize 8
