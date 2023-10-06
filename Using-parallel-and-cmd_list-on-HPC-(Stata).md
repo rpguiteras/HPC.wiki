@@ -62,9 +62,59 @@ cmd_list run, parallel
 #BSUB -x
 ~~~~
 
-  However, you will have to wait longer in the HPC queue, since you will be asking for many cores to be available on one node (`-R span[hosts=1]`) and if you specify `-x` you will take the whole node.
+  This was also the advice of the HPC help desk when asking about a job using 8 instances of 4-core Stata-MP, i.e., 32 cores total.
 
-  It is also possible to allow your tasks to be assigned to different nodes. This should make your wait shorter. The HPC help has a couple of notes of caution about doing this:
+  However, you may have to wait a while in the HPC queue before your job runs, since you will be asking for many cores to be available on one node (`-R span[hosts=1]`) and if you specify `-x` you will take the whole node. If, while your job is pending, you check the expected wait time (`bjobs -l JOBID`) it may tell you to expect to wait several days. This has not turned out to be the case, usually the wait is less than an hour.
+
+# Example .csh file 
+
+For a do-file that creates 8 parallel tasks in 4-core Stata-MP
+
+~~~~
+
+#!/bin/tcsh
+## use *two* hashes (##) for comments
+## one hash (#) will be read as a bsub parameter
+#BSUB -W 600                   ## maximum runtime (minutes)
+#BSUB -n 32                    ## number of cores (4-core stata-mp uses 4 *per instance*)
+##BSUB -R "span[hosts=1]"      ## all cores on same node
+##BSUB -x                      ## Per HPC QSG 6, use exclusive option
+#BSUB -J simulation            ## convenient name for .out and .err
+##BSUB -R "rusage[mem=??GB]"   ## Specify maximum memory required
+
+#BSUB -o %J.out
+#BSUB -e %J.err
+
+module load stata-are/18
+
+nohup stata-mp -b do code/sim-twostep-simulate.do 
+
+~~~~
+
+
+
+# Notes and comments
+
+## General
+
+1. You need to check that the way you set up `parallel` in your do-file is consistent with your .csh file.
+
+2. It's a good idea to test simplified mini-examples locally (i.e., not on the HPC), then test the same simplified mini-example on the HPC, and only then run your full-fledged task.
+
+    However, keep in mind that your local PC's specs are not the same as the HPC, so you will need to make sure that, when you are testing locally, you are setting the parameters for `parallel` in a way that works with your PC. (For example, probably your PC has fewer cores than the HPC.) You might be able to handle this using the `cret` locals so that Stata can figure out where it is, and then some if-then statements to define the parameters for parallel. 
+
+3. When deciding on the maximum runtime to request, the tradeoffs are 
+
+  - If you ask for too little time and run out of time, your job stops in whatever incomplete state it is at that moment.
+
+  - The more time you ask for, the longer you will have to wait in the queue for your job to be run.
+
+
+## Distributed memory
+
+  It is also possible to allow your tasks to be assigned to different nodes, using what is called "distributed memory." This should make your wait shorter. 
+
+HPC support advises against this and the HPC help has a couple of notes of caution:
 
 https://hpc.ncsu.edu/Documents/LSF.php#sample
 
@@ -76,13 +126,13 @@ https://hpc.ncsu.edu/Documents/lsf_submit_faq.php#nprocs
 
 The reasoning is explained at around 11:45 of this tutorial video: https://youtu.be/0kGMP3JJkSw?si=xhVtw8oeKfU75ooY&t=705
 
-However, because with `cmd_list` each instance of Stata is running completely independently, it should not be a problem if they are on different nodes. 
+I (rpg) don't really understand why HPC recommends against distributed memory for Stata-MP, because with `cmd_list` each instance of Stata is running completely independently, it should not be a problem if they are on different nodes. 
 
 To allow the tasks to be assigned to different nodes, use the `BSUB -R span[ptile=coresPerNode]`.
 
 See the discussion under "Script for specifying threads per MPI task for high core-count jobs" here: https://hpc.ncsu.edu/Documents/hybridjobs.php
 
-  Here is the .csh file for the simple `cmd_list` example above:
+  Below is a .csh file for the simple `cmd_list` example above using distributed memory. Again, this is *not* recommended by HPC.
 
 ~~~~
 #!/bin/tcsh
@@ -102,13 +152,4 @@ module load stata-are/18
 nohup stata-mp -b do code/sim-twostep-simulate.do 
 
 ~~~~
-
-# Notes and comments
-
-1. You need to check that the way you set up `parallel` in your do-file is consistent with your .csh file.
-
-2. It's a good idea to test simplified mini-examples locally (i.e., not on the HPC), then test the same simplified mini-example on the HPC, and only then run your full-fledged task.
-
-    However, keep in mind that your local PC's specs are not the same as the HPC, so you will need to make sure that, when you are testing locally, you are setting the parameters for `parallel` in a way that works with your PC. (For example, probably your PC has fewer cores than the HPC.) You might be able to handle this using the `cret` locals so that Stata can figure out where it is, and then some if-then statements to define the parameters for parallel. 
-
 
