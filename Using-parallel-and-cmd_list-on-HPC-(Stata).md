@@ -77,8 +77,8 @@ For a do-file that creates 8 parallel tasks in 4-core Stata-MP
 ## one hash (#) will be read as a bsub parameter
 #BSUB -W 600                   ## maximum runtime (minutes)
 #BSUB -n 32                    ## number of cores (4-core stata-mp uses 4 *per instance*)
-##BSUB -R "span[hosts=1]"      ## all cores on same node
-##BSUB -x                      ## Per HPC QSG 6, use exclusive option
+#BSUB -R "span[hosts=1]"       ## all cores on same node
+#BSUB -x                       ## Per HPC QSG 6, use exclusive option
 #BSUB -J simulation            ## convenient name for .out and .err
 ##BSUB -R "rusage[mem=??GB]"   ## Specify maximum memory required
 
@@ -138,11 +138,11 @@ See the discussion under "Script for specifying threads per MPI task for high co
 #!/bin/tcsh
 ## use *two* hashes (##) for comments
 ## one hash (#) will be read as a bsub parameter
-#BSUB -W 480                   ## maximum runtime (minutes)
+#BSUB -W 600                   ## maximum runtime (minutes)
 #BSUB -n 32                    ## number of cores (each instance of stata-mp uses 4)
 #BSUB -R span[ptile=4]         ## use 4 cores for each thread (8 threads requested by parallel) 
-## ptile * number of instances requested by parallel needs to equal number of cores 
-#BSUB -J simulationTest        ## convenient name for .out and .err
+## ptile * number of instances requested by parallel must equal number of cores (-n)
+#BSUB -J simulation            ## convenient name for .out and .err
 ##BSUB -R "rusage[mem=??GB]"   ## Specify maximum memory required
 #BSUB -o %J.out
 #BSUB -e %J.err
