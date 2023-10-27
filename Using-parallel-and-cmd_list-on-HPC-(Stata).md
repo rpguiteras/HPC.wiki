@@ -29,12 +29,12 @@ Note that all this is preliminary and could be incorrect, we are learning-by-doi
 
     [Template for creating an LSF batch script](https://hpc.ncsu.edu/Documents/lsf_template.php): https://hpc.ncsu.edu/Documents/lsf_template.php
 
-4. Figure out how many cores, how much memory, etc., you will need. Note that each instance of ARE's Stata-MP uses 4 cores, so to run P processes in parallel you will need Px4 cores. This may affect which HPC node you can use, etc.
+4. Figure out how many cores, how much memory, etc., you will need. More cores will run faster but a job that requests more cores will usually wait longer in the queue. All HPC machines have at least 32 cores, so a job requesting no more than 32 cores can run on any HPC machine. Jobs requesting more than 32 cores will only have access to the HPC machines with more than 32 cores, and so may wait longer in the queue.
 
-5. Edit your do-file to use `parallel` or `cmd_list`. As a simple example using `cmd_list` to divide many versions of the same simulation with different parameters among 8 instances of Stata:
+5. Edit your do-file to use `parallel` or `cmd_list`. `parallel` and `cmd_list` will usually run fastest using one core per task. As a simple example using `cmd_list` to divide many versions of the same simulation with different parameters across 32 tasks (`parallel initialize 32`), using one core per task (`processors(1)` argument of `cmd_list`):
 
 ~~~~
-parallel initialize 8
+parallel initialize 32
 forvalues n_g = 20(5)40 {
   forvalues num_groups = 200(50)400 {
     forvalues rho = 0.0(0.1)0.5 {
@@ -48,8 +48,17 @@ forvalues n_g = 20(5)40 {
     } // end loop over rho
   } // end loop over num_groups
 } // end loop over n_g
-cmd_list run, parallel
+cmd_list run, parallel processors(1)
 ~~~~
+
+In fact, the `processors(1)` argument of `cmd_list` is not necessary since that is the default and is usually fastest. If, for example, you knew that you only had 16 tasks, you could specify:
+
+~~~~
+parallel initialize 16
+.....
+cmd_list run, parallel processors(2)
+~~~~
+
 
 6. Edit your .csh file accordingly.
 
@@ -62,13 +71,14 @@ cmd_list run, parallel
 #BSUB -x
 ~~~~
 
-  This was also the advice of the HPC help desk when asking about a job using 8 instances of 4-core Stata-MP, i.e., 32 cores total.
+  This was also the advice of the HPC help desk.
 
-  However, you may have to wait a while in the HPC queue before your job runs, since you will be asking for many cores to be available on one node (`-R span[hosts=1]`) and if you specify `-x` you will take the whole node. If, while your job is pending, you check the expected wait time (`bjobs -l JOBID`) it may tell you to expect to wait several days. This has not turned out to be the case, usually the wait is less than an hour.
+  However, you may have to wait a while in the HPC queue before your job runs, since you will be asking for many cores to be available on one node (`-R span[hosts=1]`) and if you specify `-x` you will take the whole node. If, while your job is pending, you check the expected wait time (`bjobs -l JOBID`) it may tell you to expect to wait several days. This has not turned out to be the case, usually the wait is less than an hour when requesting 32 cores.
+
 
 # Example .csh file 
 
-For a do-file that creates 8 parallel tasks in 4-core Stata-MP
+For a do-file that creates 32 parallel tasks using 1 core each, or 16 parallel tasks using 2 cores each, etc.:
 
 ~~~~
 
@@ -76,7 +86,8 @@ For a do-file that creates 8 parallel tasks in 4-core Stata-MP
 ## use *two* hashes (##) for comments
 ## one hash (#) will be read as a bsub parameter
 #BSUB -W 600                   ## maximum runtime (minutes)
-#BSUB -n 32                    ## number of cores (4-core stata-mp uses 4 *per instance*)
+## number of cores -n must be >= num tasks * processors per task in do-file
+#BSUB -n 32                    ## number of cores 
 #BSUB -R "span[hosts=1]"       ## all cores on same node
 #BSUB -x                       ## Per HPC QSG 6, use exclusive option
 #BSUB -J simulation            ## convenient name for .out and .err
@@ -97,7 +108,7 @@ nohup stata-mp -b do code/sim-twostep-simulate.do
 
 ## General
 
-1. You need to check that the way you set up `parallel` in your do-file is consistent with your .csh file.
+1. You need to check that the way you set up `parallel` in your do-file is consistent with your .csh file. As noted in the example `.csh` file above, it is especially important that your .csh file requests as many cores (`#BSUB -n [num_cores]`) as the number of tasks (`parallel initialize [num_tasks]`) times number of nodes per task (`processors([proc_per_task])` argument of `cmd_list` or `parallel`) specified in your do-file.
 
 2. It's a good idea to test simplified mini-examples locally (i.e., not on the HPC), then test the same simplified mini-example on the HPC, and only then run your full-fledged task.
 
@@ -108,6 +119,8 @@ nohup stata-mp -b do code/sim-twostep-simulate.do
   - If you ask for too little time and run out of time, your job stops in whatever incomplete state it is at that moment.
 
   - The more time you ask for, the longer you will have to wait in the queue for your job to be run.
+
+  - All HPC machines allow jobs of up to 48 hours (2880 minutes). If you request more time, your job will have access to fewer machines.
 
 
 ## Distributed memory
