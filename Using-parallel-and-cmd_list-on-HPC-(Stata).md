@@ -112,44 +112,6 @@ nohup stata-mp -b do code/sim-twostep-simulate.do
 
 ## Distributed memory
 
-  It is also possible to allow your tasks to be assigned to different nodes, using what is called "distributed memory." This should make your wait shorter. 
+  It is also possible to allow your tasks to be assigned to different nodes, using what is called "distributed memory." This should make your wait shorter. However, as of October 2023 this is not advised when using Stata with `parallel` and `cmd_list`. Essentially, Stata will not realize that it should look for the other nodes and will start all tasks on the first node. This will take up more memory / CPU than the node is expecting and can slow down other users.
 
-HPC support advises against this and the HPC help has a couple of notes of caution:
-
-https://hpc.ncsu.edu/Documents/LSF.php#sample
-
-> Verify that an application can be run in distributed memory (across multiple nodes) before leaving out this [instruction that says only use one node].
-
-https://hpc.ncsu.edu/Documents/lsf_submit_faq.php#nprocs
-
-> Distributed memory jobs: If a program is documented to be able to run in distributed memory or to be using MPI, it may be run with many cores and distributed over several nodes. The optimal number of cores and nodes is highly dependent on not only the software but the problem size.
-
-The reasoning is explained at around 11:45 of this tutorial video: https://youtu.be/0kGMP3JJkSw?si=xhVtw8oeKfU75ooY&t=705
-
-I (rpg) don't really understand why HPC recommends against distributed memory for Stata-MP, because with `cmd_list` each instance of Stata is running completely independently, it should not be a problem if they are on different nodes. 
-
-To allow the tasks to be assigned to different nodes, use the `BSUB -R span[ptile=coresPerNode]`.
-
-See the discussion under "Script for specifying threads per MPI task for high core-count jobs" here: https://hpc.ncsu.edu/Documents/hybridjobs.php
-
-  Below is a .csh file for the simple `cmd_list` example above using distributed memory. Again, this is *not* recommended by HPC.
-
-~~~~
-#!/bin/tcsh
-## use *two* hashes (##) for comments
-## one hash (#) will be read as a bsub parameter
-#BSUB -W 600                   ## maximum runtime (minutes)
-#BSUB -n 32                    ## number of cores (each instance of stata-mp uses 4)
-#BSUB -R span[ptile=4]         ## use 4 cores for each thread (8 threads requested by parallel) 
-## ptile * number of instances requested by parallel must equal number of cores (-n)
-#BSUB -J simulation            ## convenient name for .out and .err
-##BSUB -R "rusage[mem=??GB]"   ## Specify maximum memory required
-#BSUB -o %J.out
-#BSUB -e %J.err
-
-module load stata-are/18
-
-nohup stata-mp -b do code/sim-twostep-simulate.do 
-
-~~~~
 
