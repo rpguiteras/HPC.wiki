@@ -8,14 +8,19 @@ The important thing to note is that you do not run jobs directly at your login p
 
 The script contains certain parameters affect the amount of memory you are requesting from the cluster, etc. 
 
-To see some examples of generic scripts, go to [https://hpc.ncsu.edu/Documents/LSF.php](https://hpc.ncsu.edu/Documents/LSF.php).
+For an overview of how these scripts work, see ["Running Jobs on the HPC"](https://hpc.ncsu.edu/Documents/LSF.php) at [https://hpc.ncsu.edu/Documents/LSF.php](https://hpc.ncsu.edu/Documents/LSF.php).
+
+For more detailed explanations of the elements of .csh scripts, see ["Template for creating an LSF batch script"](https://hpc.ncsu.edu/Documents/lsf_template.php) at [https://hpc.ncsu.edu/Documents/lsf_template.php](https://hpc.ncsu.edu/Documents/lsf_template.php).
 
 For example scripts for specific applications, see the [software page](https://hpc.ncsu.edu/Software/Software.php) and click through to the particular program.
 
 For example, the page for [R](https://hpc.ncsu.edu/Software/Apps.php?app=R), [https://hpc.ncsu.edu/Software/Apps.php?app=R](https://hpc.ncsu.edu/Software/Apps.php?app=R), has a generic script for R
 
-For advice on LSF queues and resources, see [https://hpc.ncsu.edu/Documents/lsf_monitor_faq.php](https://hpc.ncsu.edu/Documents/lsf_monitor_faq.php)
+For advice on LSF queues and resources, see ["LSF Resources"](https://hpc.ncsu.edu/Documents/LSFResources.php) at [https://hpc.ncsu.edu/Documents/LSFResources.php](https://hpc.ncsu.edu/Documents/LSFResources.php).   Useful pages with additional details include:
 
+> [https://hpc.ncsu.edu/Documents/lsf_monitor_faq.php](https://hpc.ncsu.edu/Documents/lsf_monitor_faq.php) 
+
+> [https://hpc.ncsu.edu/Documents/memory.php](https://hpc.ncsu.edu/Documents/memory.php)
 
 Be sure you are using Unix-style EOL. For example, in Notepad++, switch `Windows (CR LF)` to `Unix (LF)` (Edit - EOL Conversion - Unix (LF))
 
@@ -49,7 +54,7 @@ Then you can check progress with `bjobs`
 
 ### Example running three do-files consecutively
 
-Note no ampersand at end of nohup line 
+Note no ampersand at end of nohup line so that the cluster will wait until each batch job is completed before starting the next one. (With an ampersand, the cluster will submit the first batch job, then immediately submit the next one without waiting for the first one to complete, and continue through all three jobs.)
 
 File `submit3.csh`
 
