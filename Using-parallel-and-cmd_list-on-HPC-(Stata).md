@@ -29,7 +29,7 @@ Note that all this is preliminary and could be incorrect, we are learning-by-doi
 
     [Template for creating an LSF batch script](https://hpc.ncsu.edu/Documents/lsf_template.php): https://hpc.ncsu.edu/Documents/lsf_template.php
 
-4. Figure out how many cores, how much memory, etc., you will need. More cores will run faster but a job that requests more cores will usually wait longer in the queue. All HPC machines have at least 32 cores, so a job requesting no more than 32 cores can run on any HPC machine. Jobs requesting more than 32 cores will only have access to the HPC machines with more than 32 cores, and so may wait longer in the queue.
+4. Figure out how much time, how many cores, how much memory, etc., you will need, and then request a reasonable upper bound. Jobs requesting more resources (time, cores, memory) will wait longer in the queue. All HPC machines have at least 32 cores, 64GB of memory and allow jobs of up to 48 hours. If you request more cores, memory or time, your task will not be eligible for all HPC machines and may have to wait longer
 
 5. Edit your do-file to use `parallel` or `cmd_list`. `parallel` and `cmd_list` will usually run fastest using one core per task. As a simple example using `cmd_list` to divide many versions of the same simulation with different parameters across 32 tasks (`parallel initialize 32`), using one core per task (`processors(1)` argument of `cmd_list`):
 
