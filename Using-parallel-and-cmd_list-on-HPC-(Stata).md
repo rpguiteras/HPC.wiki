@@ -130,10 +130,9 @@ nohup stata-mp -b do code/sim-twostep-simulate.do
 
 # More examples 
 
-## Relatively short job (20 minutes)
+## Relatively short cmd_list job (20 minutes)
 
 .csh file `submit-simulation-onehost-test.csh`:
-
 ~~~~
 #!/bin/tcsh
 
@@ -164,7 +163,6 @@ nohup stata-mp -b do code/sim-twostep-simulate-test.do
 ~~~~
 
 Key parts of do-file `sim-twostep-simulate-test.do`:
-
 ~~~~
 // number of parallel processes
 loc numParallelTasks 16 
