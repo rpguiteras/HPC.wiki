@@ -128,3 +128,74 @@ nohup stata-mp -b do code/sim-twostep-simulate.do
   It is also possible to allow your tasks to be assigned to different nodes, using what is called "distributed memory." This should make your wait shorter. However, as of October 2023 this is not advised when using Stata with `parallel` and `cmd_list`. Essentially, Stata will not realize that it should look for the other nodes and will start all tasks on the first node. This will take up more memory / CPU than the node is expecting and can slow down other users.
 
 
+# More examples 
+
+## Relatively short job (20 minutes)
+
+.csh file `submit-simulation-onehost-test.csh`:
+
+~~~~
+#!/bin/tcsh
+
+## use *two* hashes (##) for comments
+## one hash (#) will be read as a bsub parameter
+
+## previous runs of 16 tasks, 2 cores each, 100 reps, 300-350 groups, 30-35 n_g:
+##   requested 32 cores, 10 hours, without specifying memory 
+##     waited 27 minutes in queue, took 28 minutes to run, max memory 7 GB
+##   requested 32 cores, 1 hour, 12 GB memory
+##     waited 5 minutes in queue, took 20 minutes to run, max memory 7 GB
+
+#BSUB -W 1:00                   ## maximum runtime HH:MM (hours:minutes) or MM (minutes)
+                                ## most queues have limit of 48H (48:00, or 2880 minutes)
+#BSUB -n 32                     ## number of cores 
+#BSUB -R "span[hosts=1]"        ## all cores on same node
+#BSUB -J simulationOneHostTest  ## recognizable name for bjobs queries
+#BSUB -R "rusage[mem=12GB]"     ## Specify maximum memory required
+
+#BSUB -o hpc_out/%J.out
+#BSUB -e hpc_out/%J.err
+
+
+module load stata-are/18
+
+nohup stata-mp -b do code/sim-twostep-simulate-test.do 
+
+~~~~
+
+Key parts of do-file `sim-twostep-simulate-test.do`:
+
+~~~~
+// number of parallel processes
+loc numParallelTasks 16 
+loc numCoresPerTask 2
+
+parallel initialize `numParallelTasks'
+
+// clear any leftover cmd_list
+cmd_list clear
+
+// accumulate commands for cmd_list
+forvalues num_groups = `num_groups_levels' {
+  forvalues rho_10 = `rho_10_values' {
+    forvalues pi1_10 = `pi1_10_values' {
+      forvalues n_g = `n_g_levels' {
+        loc rho = `rho_10'/10 
+        loc pi1 = `pi1_10'/10
+        cmd_list add: simulate_twostep,  num_reps(`num_reps') ///
+                           num_groups(`num_groups') n_g(`n_g') ///
+                           rho(`rho') ///
+                           beta1(`beta1') beta2(`beta2') ///
+                           pi1(`pi1') ///
+                           `testing'                   
+      } // end loop over n_g 
+    } // end loop over pi1  
+  } // end loop over rho                  
+} // end loop over num_groups 
+
+cmd_list view 
+
+// cmd_list executes in parallel 
+cmd_list run , parallel processors(`numCoresPerTask') 
+
+~~~~
