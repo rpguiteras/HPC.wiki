@@ -197,3 +197,69 @@ cmd_list view
 cmd_list run , parallel processors(`numCoresPerTask') 
 
 ~~~~
+
+## Longer cmd_list job (8 hours)
+
+
+.csh file `submit-simulation-onehost.csh`:
+~~~~
+#!/bin/tcsh
+
+## use *two* hashes (##) for comments
+## one hash (#) will be read as a bsub parameter
+
+## previous runs: 
+##  36 different simulations, 500 reps each
+##   in -cmd_list-: 8 parallel tasks, 4 cores per task
+##  num groups: 300, 350, 400; hh per group 30, 35, 40
+##   requested 24H, 32 cores, memory not specified 
+##     waited 25 minutes, ran in 7 hours, max memory 7GB
+
+#BSUB -W 1440                   ## maximum runtime (minutes)
+#BSUB -n 32                     ## number of cores 
+#BSUB -R "span[hosts=1]"        ## all cores on same node
+#BSUB -J simulationOneHost      ## recognizable name for bjobs queries
+##BSUB -R "rusage[mem=??GB]"    ## Specify maximum memory required
+#BSUB -o hpc_out/%J.out
+#BSUB -e hpc_out/%J.err
+
+module load stata-are/18
+
+nohup stata-mp -b do code/sim-twostep-simulate.do 
+~~~~
+
+Key parts of do-file `sim-twostep-simulate.do`:
+~~~~
+// number of parallel processes
+loc numParallelTasks 8 
+loc numCoresPerTask 4
+
+parallel initialize `numParallelTasks'
+
+// clear any leftover cmd_list
+cmd_list clear
+
+// accumulate commands for cmd_list
+forvalues num_groups = `num_groups_levels' {
+  forvalues rho_10 = `rho_10_values' {
+    forvalues pi1_10 = `pi1_10_values' {
+      forvalues n_g = `n_g_levels' {
+        loc rho = `rho_10'/10 
+        loc pi1 = `pi1_10'/10
+        cmd_list add: simulate_twostep,  num_reps(`num_reps') ///
+                           num_groups(`num_groups') n_g(`n_g') ///
+                           rho(`rho') ///
+                           beta1(`beta1') beta2(`beta2') ///
+                           pi1(`pi1') ///
+                           `testing'                   
+      } // end loop over n_g 
+    } // end loop over pi1  
+  } // end loop over rho                  
+} // end loop over num_groups 
+
+cmd_list view 
+
+// cmd_list executes in parallel 
+cmd_list run , parallel processors(`numCoresPerTask') 
+
+~~~~
