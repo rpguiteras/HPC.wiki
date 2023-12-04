@@ -28,6 +28,10 @@ If you are already familiar with cluster computing, linux, etc., you may want to
 
 However, the OIT [Quick Start Tutorial](https://hpc.ncsu.edu/Guide/) and the REPORTER [HPC Workshop](https://reporter.ncsu.edu/link/courseview?courseID=OIT-HPCHen-Basic&deptName=OIT) referenced above are nice refreshers.
 
+The important thing to note is that you do not run jobs directly at your login prompt. Rather, you write an LSF batch script (a.k.a. .csh) to handle running your job and then submit that script to the cluster. The script contains certain parameters affect the amount of memory you are requesting from the cluster, etc.
+
+See [Running jobs](Running-jobs) for more information on LSF / .csh scripts and submitting jobs.
+
 # Links to more detailed information
 
 Overview from OIT: [Getting Started on Hazel](https://hpc.ncsu.edu/Documents/GetStarted.php)
@@ -47,6 +51,9 @@ Specific topics
 6. [Software](Software)
 
 7. [Running jobs](Running-jobs)
+
+8. [Stata-specific material](Stata-on-the-HPC)
+
 
 
 
