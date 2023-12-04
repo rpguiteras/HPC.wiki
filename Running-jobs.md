@@ -1,12 +1,6 @@
 # Overview
 
-OIT's [Running Jobs on the HPC](https://hpc.ncsu.edu/Documents/LSF.php): [https://hpc.ncsu.edu/Documents/LSF.php](https://hpc.ncsu.edu/Documents/LSF.php)
-
-OIT has provided application-specific advice for certain officially supported applications, see the [software page](https://hpc.ncsu.edu/Software/Software.php) and click through to the particular program.
-
-Some examples: [MATLAB](https://hpc.ncsu.edu/Software/Apps.php?app=MATLAB),   [R](https://hpc.ncsu.edu/Software/Apps.php?app=R),   [Python](https://hpc.ncsu.edu/Software/Apps.php?app=Python)
-
-The important thing to note is that you do not run jobs directly at your login prompt. Rather, you write an LSF batch script to handle running your job and then submit that script to the cluster.
+The important thing to understand is that you do not run jobs directly at your login prompt. Rather, you write an LSF batch script to handle running your job and then submit that script to the cluster.
 
 The script contains certain parameters affect the amount of memory you are requesting from the cluster, etc. 
 
@@ -16,7 +10,8 @@ For more detailed explanations of the elements of .csh scripts, see ["Template f
 
 For example scripts for specific applications, see the [software page](https://hpc.ncsu.edu/Software/Software.php) and click through to the particular program.
 
-For example, the page for [R](https://hpc.ncsu.edu/Software/Apps.php?app=R), [https://hpc.ncsu.edu/Software/Apps.php?app=R](https://hpc.ncsu.edu/Software/Apps.php?app=R), has a generic script for R
+Some examples: [MATLAB](https://hpc.ncsu.edu/Software/Apps.php?app=MATLAB),   [R](https://hpc.ncsu.edu/Software/Apps.php?app=R),   [Python](https://hpc.ncsu.edu/Software/Apps.php?app=Python)
+
 
 For advice on LSF queues and resources, see ["LSF Resources"](https://hpc.ncsu.edu/Documents/LSFResources.php) at [https://hpc.ncsu.edu/Documents/LSFResources.php](https://hpc.ncsu.edu/Documents/LSFResources.php).   Useful pages with additional details include:
 
