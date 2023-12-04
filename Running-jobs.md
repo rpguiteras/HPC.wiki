@@ -14,7 +14,7 @@ Some examples: [MATLAB](https://hpc.ncsu.edu/Software/Apps.php?app=MATLAB),   [R
 
 How to use Stata on the HPC:
 
-* https://github.com/rpguiteras/HPC/wiki/Running-jobs#stata-examples
+* https://github.com/rpguiteras/HPC/wiki/Stata-on-the-HPC
 
 * https://github.com/rpguiteras/HPC/wiki/Using-parallel-and-cmd_list-on-HPC-(Stata)
 
@@ -33,61 +33,4 @@ For advice on LSF queues and resources, see ["LSF Resources"](https://hpc.ncsu.e
 * Be sure you are using Unix-style EOL. For example, in Notepad++, switch `Windows (CR LF)` to `Unix (LF)` (Edit - EOL Conversion - Unix (LF))
 
 ![image](https://media.github.ncsu.edu/user/29171/files/fc5702dd-49d7-4ec4-84a6-65ff58b31fba)
-
-# Stata examples
-
-## Basic stata example 
-
-File called `submit.csh` 
-
-~~~
-#!/bin/tcsh
-#BSUB -W 120                   # amount of time (minutes)
-#BSUB -n 4                     # number of cores (are stata18 mp has 4)
-#BSUB -R "span[hosts=1]"       #all 4 cores on same node
-##BSUB -R "rusage[mem=??GB]"   #Specify maximum memory required
-##BSUB -x                      #Use exclusive only if necessary 
-#BSUB -J logitfe               # helpful name 
-#BSUB -o %J.out
-#BSUB -e %J.err
-module load stata-are/18
-nohup stata-mp -b do code/logitfe-robustness.do &
-~~~
-
-At HPC prompt:
-
-`bsub < submit.csh`
-
-Then you can check progress with `bjobs`
-
-## Example running three do-files consecutively
-
-Note no ampersand at end of nohup line so that the cluster will wait until each batch job is completed before starting the next one. (With an ampersand, the cluster will submit the first batch job, then immediately submit the next one without waiting for the first one to complete, and continue through all three jobs.)
-
-File `submit3.csh`
-
-~~~
-#!/bin/tcsh
-#BSUB -W 120
-#BSUB -n 4                     # number of cores (stata-mp has 4)
-#BSUB -R "span[hosts=1]"       #all 4 cores on same node
-#BSUB -J logitfe
-##BSUB -R "rusage[mem=??GB]"   #Specify maximum memory required
-##BSUB -x                      #Use exclusive only if necessary 
-#BSUB -o %J.out
-#BSUB -e %J.err
-module load stata-are/18
-
-nohup stata-mp -b do code/dataprep.do 
-
-nohup stata-mp -b do code/logitfe-robustness-estimation.do 
-
-nohup stata-mp -b do code/logitfe-robustness-tabfig.do 
-
-~~~
-
-
-## Parallel jobs in Stata
-
-See [Using parallel and cmd_list on HPC (Stata)](Using-parallel-and-cmd_list-on-HPC-(Stata)) on this wiki.
 
