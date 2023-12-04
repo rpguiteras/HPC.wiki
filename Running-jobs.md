@@ -12,6 +12,11 @@ For example scripts for specific applications, see the [software page](https://h
 
 Some examples: [MATLAB](https://hpc.ncsu.edu/Software/Apps.php?app=MATLAB),   [R](https://hpc.ncsu.edu/Software/Apps.php?app=R),   [Python](https://hpc.ncsu.edu/Software/Apps.php?app=Python)
 
+How to use Stata on the HPC:
+
+* https://github.com/rpguiteras/HPC/wiki/Running-jobs#stata-examples
+
+* https://github.com/rpguiteras/HPC/wiki/Using-parallel-and-cmd_list-on-HPC-(Stata)
 
 For advice on LSF queues and resources, see ["LSF Resources"](https://hpc.ncsu.edu/Documents/LSFResources.php) at [https://hpc.ncsu.edu/Documents/LSFResources.php](https://hpc.ncsu.edu/Documents/LSFResources.php).   Useful pages with additional details include:
 
