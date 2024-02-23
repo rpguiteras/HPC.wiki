@@ -64,20 +64,10 @@ cmd_list run, parallel processors(2)
 ~~~~
 
 This would run 16 instances of 2-core Stata-MP, using all 32 cores. The default of 1 core per task would only use 16 of the 32 available cores.
+
 6. Edit your .csh file accordingly.
 
-    Note that the Super Quick-Start Guide says: 
-
-    "If you know your job is multithreaded or takes a lot of memory, make sure the job is confined to a single node that is not being shared with others. This can be done by specifying hosts=1 and using the exclusive option:"
-
-~~~~
-#BSUB -R span[hosts=1]
-#BSUB -x
-~~~~
-
-  This was also the advice of the HPC help desk.
-
-  However, you may have to wait a while in the HPC queue before your job runs, since you will be asking for many cores to be available on one node (`-R span[hosts=1]`) and if you specify `-x` you will take the whole node. If, while your job is pending, you check the expected wait time (`bjobs -l JOBID`) it may tell you to expect to wait several days. This has not turned out to be the case, usually the wait is less than an hour when requesting 32 cores.
+See point #1 under "General" below about the need for consistency between the resources (esp., number of processors) you request in your .csh file and the parameters you pass to `parallel` in your do-file.
 
 
 # Example .csh file 
@@ -93,7 +83,6 @@ For a do-file that creates 32 parallel tasks using 1 core each, or 16 parallel t
 ## number of cores -n must be >= num tasks * processors per task in do-file
 #BSUB -n 32                    ## number of cores 
 #BSUB -R "span[hosts=1]"       ## all cores on same node
-#BSUB -x                       ## Per HPC QSG 6, use exclusive option
 #BSUB -J simulation            ## convenient name for .out and .err
 ##BSUB -R "rusage[mem=??GB]"   ## Specify maximum memory required
 
