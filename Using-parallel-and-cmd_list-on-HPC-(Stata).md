@@ -29,7 +29,7 @@ Note that all this is preliminary and could be incorrect, we are learning-by-doi
 
     [Template for creating an LSF batch script](https://hpc.ncsu.edu/Documents/lsf_template.php): https://hpc.ncsu.edu/Documents/lsf_template.php
 
-4. Figure out how much time, how many cores, how much memory, etc., you will need, and then request a reasonable upper bound. Jobs requesting more resources (time, cores, memory) will wait longer in the queue. All HPC machines have at least 32 cores, 64GB of memory and allow jobs of up to 48 hours. If you request more cores, memory or time, your task will not be eligible for all HPC machines and may have to wait longer. 
+4. Figure out how much time, how many cores, how much memory, etc., you will need, and then request a reasonable upper bound. Jobs requesting more resources (time, cores, memory) will wait longer in the queue. All HPC machines have at least 32 cores, 64GB of memory and allow jobs of up to 96 hours. If you request more cores, memory or time, your task will not be eligible for all HPC machines and may have to wait longer. 
 
     You should request slightly _less_ than the maximum capacity of a machine just to be on the safe side. For example, as noted [here](https://hpc.ncsu.edu/Documents/memory.php), the OS uses some memory so, for example, if you want to be sure your job will fit on a 128GB machine you should request no more than 120GB. If you are going to be using close to the full capacity of a machine you should use the `-x` ("exclusive") option in your csh file -- see ["When to use -x"](https://hpc.ncsu.edu/Documents/memory.php).
 
@@ -103,17 +103,19 @@ nohup stata-mp -b do code/sim-twostep-simulate.do
 
 1. You need to check that the way you set up `parallel` in your do-file is consistent with your .csh file. As noted in the example `.csh` file above, it is especially important that your .csh file requests as many cores (`#BSUB -n [num_cores]`) as the number of tasks (`parallel initialize [num_tasks]`) times number of nodes per task (`processors([proc_per_task])` argument of `cmd_list` or `parallel`) specified in your do-file.
 
-2. It's a good idea to test simplified mini-examples locally (i.e., not on the HPC), then test the same simplified mini-example on the HPC, and only then run your full-fledged task.
+2. You _should_ set the number of child processes explicitly in the do-file, through a call to `parallel initialize`. Using `parallel`'s default value of max(floor(num_processors*0.75),1) is not appropriate on a cluster machine.
+
+3. It's a good idea to test simplified mini-examples locally (i.e., not on the HPC), then test the same simplified mini-example on the HPC, and only then run your full-fledged task.
 
     However, keep in mind that your local PC's specs are not the same as the HPC, so you will need to make sure that, when you are testing locally, you are setting the parameters for `parallel` in a way that works with your PC. (For example, probably your PC has fewer cores than the HPC.) You might be able to handle this using the `cret` locals so that Stata can figure out where it is, and then some if-then statements to define the parameters for parallel. 
 
-3. When deciding on the maximum runtime to request, the tradeoffs are 
+4. When deciding on the maximum runtime to request, the tradeoffs are 
 
-  - If you ask for too little time and run out of time, your job stops in whatever incomplete state it is at that moment.
+  - If you ask for too little time and run out of time, your job stops in whatever incomplete state it is at that moment and you may lose _all_ your results.
 
   - The more time you ask for, the longer you will have to wait in the queue for your job to be run.
 
-  - All HPC machines allow jobs of up to 48 hours (2880 minutes). If you request more time, your job will have access to fewer machines.
+  - All HPC machines allow jobs of up to 96 hours (5760 minutes). If you request more time, your job will be assigned to the `long` queue and have access to fewer machines. This will usually make your wait time longer.
 
 
 ## Distributed memory
@@ -139,7 +141,7 @@ nohup stata-mp -b do code/sim-twostep-simulate.do
 ##     waited 5 minutes in queue, took 20 minutes to run, max memory 7 GB
 
 #BSUB -W 1:00                   ## maximum runtime HH:MM (hours:minutes) or MM (minutes)
-                                ## most queues have limit of 48H (48:00, or 2880 minutes)
+                                ## most queues have limit of 96H (96:00, or 5760 minutes)
 #BSUB -n 32                     ## number of cores 
 #BSUB -R "span[hosts=1]"        ## all cores on same node
 #BSUB -J simulationOneHostTest  ## recognizable name for bjobs queries
