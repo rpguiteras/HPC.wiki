@@ -53,7 +53,9 @@ forvalues n_g = 20(5)40 {
 cmd_list run, parallel processors(1)
 ~~~~
 
-In fact, the `processors(1)` argument of `cmd_list` is not necessary since that is the default and is usually fastest. If, for example, you knew that you only had 16 tasks, you could specify:
+In fact, the `processors(1)` argument of `cmd_list` is often not necessary since that is the default and is usually fastest. 
+
+If, for example, you were on a 32-core machine and knew that you only had 16 tasks, you could specify:
 
 ~~~~
 parallel initialize 16
@@ -61,7 +63,7 @@ parallel initialize 16
 cmd_list run, parallel processors(2)
 ~~~~
 
-
+This would run 16 instances of 2-core Stata-MP, using all 32 cores. The default of 1 core per task would only use 16 of the 32 available cores.
 6. Edit your .csh file accordingly.
 
     Note that the Super Quick-Start Guide says: 
