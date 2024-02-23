@@ -265,3 +265,35 @@ cmd_list view
 cmd_list run , parallel processors(`numCoresPerTask') 
 
 ~~~~
+
+
+# Troubleshooting and common errors 
+
+`parallel` creates some temporary files and directories in your system `TMPDIR`. These can accumulate and cause errors, for example if you use all the disk space available to you in your `TMPDIR`. If this occurs, `parallel` may exit without alerting you to an error:
+
+~~~~
+file [tempdir path]/__pllmqbfjc9nz1_tmpdir0001/St17064.000017 could not be opened
+
+captured error running (myTwoStepBootstrap, num_boot_reps(1000) num_groups(300) n_g(40) 
+rho(.2) beta1(4) beta2(1) pi1(.6) bconly), posting missing values   
+~~~~
+
+To check the location of your system `TMPDIR` you can type
+
+    echo $TMPDIR
+
+at the terminal prompt or add
+
+    di "`c(tmpdir)'"
+
+to your Stata do-file and inspect the results in your log-file.
+
+To erase these temporary files, use `parallel clean` as discussed in the `parallel` help files. For example, adding 
+
+    parallel clean, event(`r(pll_id)')
+
+to your do-file after the call to `parallel` will remove the temporary files from this particular call to `parallel`. To remove all temporary files from all previous calls to `parallel`, enter
+
+    parallel clean, all
+
+See the `parallel` helpfile for a more detailed discussion.
