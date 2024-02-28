@@ -29,7 +29,7 @@ Note that all this is preliminary and could be incorrect, we are learning-by-doi
 
     [Template for creating an LSF batch script](https://hpc.ncsu.edu/Documents/lsf_template.php): https://hpc.ncsu.edu/Documents/lsf_template.php
 
-4. Figure out how much time, how many cores, how much memory, etc., you will need, and then request a reasonable upper bound. Jobs requesting more resources (time, cores, memory) will wait longer in the queue. All HPC machines have at least 32 cores, 64GB of memory and allow jobs of up to 96 hours. If you request more cores, memory or time, your task will not be eligible for all HPC machines and may have to wait longer. 
+4. Figure out how much time, how many cores, how much memory, etc., you will need, and then request a reasonable upper bound. Jobs requesting more resources (time, cores, memory) will wait longer in the queue. All HPC machines have at least 16 cores, most have at least 32, and the maximum is 64. All HPC machines have at least 125 GB of memory. All HPC queues allow jobs of up to 96 hours. Jobs of more than 96 hours are assigned to the "long" queue and may get lower priority. 
 
     You should request slightly _less_ than the maximum capacity of a machine just to be on the safe side. For example, as noted [here](https://hpc.ncsu.edu/Documents/memory.php), the OS uses some memory so, for example, if you want to be sure your job will fit on a 128GB machine you should request no more than 120GB. If you are going to be using close to the full capacity of a machine you should use the `-x` ("exclusive") option in your csh file -- see ["When to use -x"](https://hpc.ncsu.edu/Documents/memory.php).
 
