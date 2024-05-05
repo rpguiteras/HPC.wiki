@@ -1,3 +1,9 @@
+As of May 4 2024, RHEL9 nodes on HPC cannot run Stata, so you have to specify not to use those nodes:
+
+`#BSUB -R "select[!rhel9]"       ## not RHEL`
+
+Unfortunately this can severely limit the number of available nodes.
+
 # Stata examples
 
 ## Basic stata example 
