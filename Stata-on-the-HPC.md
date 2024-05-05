@@ -1,4 +1,4 @@
-As of May 4 2024, RHEL9 nodes on HPC cannot run Stata, so you have to specify not to use those nodes:
+As of May 4 2024, RHEL9 nodes on HPC cannot run Stata, so you have to specify in the .csh script not to use those nodes:
 
 `#BSUB -R "select[!rhel9]"       ## not RHEL`
 
