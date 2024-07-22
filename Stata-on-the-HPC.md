@@ -4,6 +4,8 @@ As of May 4 2024, RHEL9 nodes on HPC cannot run Stata, so you have to specify in
 
 Unfortunately this can severely limit the number of available nodes.
 
+**Update: as of July 22 2024, all HPC nodes have been switched to RHEL 9.2 and cannot run Stata. HPC support is looking into recompiling Stata on RHEL.**
+
 # Stata examples
 
 ## Basic stata example 
