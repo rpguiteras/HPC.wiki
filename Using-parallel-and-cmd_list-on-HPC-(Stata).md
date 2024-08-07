@@ -79,17 +79,17 @@ For a do-file that creates 32 parallel tasks using 1 core each, or 16 parallel t
 #!/bin/tcsh
 ## use *two* hashes (##) for comments
 ## one hash (#) will be read as a bsub parameter
-#BSUB -W 600                   ## maximum runtime (minutes)
+#BSUB -W 600                   ## maximum runtime MMMM (minutes) or HH:MM (hours:minutes)
 ## number of cores -n must be >= num tasks * processors per task in do-file
 #BSUB -n 32                    ## number of cores 
 #BSUB -R "span[hosts=1]"       ## all cores on same node
 #BSUB -J simulation            ## convenient name for .out and .err
-##BSUB -R "rusage[mem=??GB]"   ## Specify maximum memory required
+#BSUB -R "rusage[mem=16GB]"   ## Specify maximum memory required
 
 #BSUB -o %J.out
 #BSUB -e %J.err
 
-module load stata-are/18
+module load stata-are/18.5
 
 nohup stata-mp -b do code/sim-twostep-simulate.do 
 
@@ -160,7 +160,7 @@ cap copy "`c(tmpdir)'/__pll`r(pll_id)'_do000`child_num'.log" ///
 #BSUB -e hpc_out/%J.err
 
 
-module load stata-are/18
+module load stata-are/18.5
 
 nohup stata-mp -b do code/sim-twostep-simulate-test.do 
 
@@ -219,15 +219,15 @@ cmd_list run , parallel processors(`numCoresPerTask')
 ##   requested 24H, 32 cores, memory not specified 
 ##     waited 25 minutes, ran in 7 hours, max memory 7GB
 
-#BSUB -W 1440                   ## maximum runtime (minutes)
+#BSUB -W 23:59                  ## maximum runtime (minutes or HH:MM)
 #BSUB -n 32                     ## number of cores 
 #BSUB -R "span[hosts=1]"        ## all cores on same node
 #BSUB -J simulationOneHost      ## recognizable name for bjobs queries
-##BSUB -R "rusage[mem=??GB]"    ## Specify maximum memory required
+#BSUB -R "rusage[mem=16GB]"     ## Specify maximum memory required
 #BSUB -o hpc_out/%J.out
 #BSUB -e hpc_out/%J.err
 
-module load stata-are/18
+module load stata-are/18.5
 
 nohup stata-mp -b do code/sim-twostep-simulate.do 
 ~~~~
