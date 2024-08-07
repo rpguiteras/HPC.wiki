@@ -1,28 +1,28 @@
-As of May 4 2024, RHEL9 nodes on HPC cannot run Stata, so you have to specify in the .csh script not to use those nodes:
+As of August 5, 2024, only Stata 18.5 is available through HPC. Stata 17 and 18 should be returning within a few weeks.
 
-`#BSUB -R "select[!rhel9]"       ## not RHEL`
+The Stata 18.5 module is loaded in your `.csh` file with:
 
-Unfortunately this can severely limit the number of available nodes.
+`module load stata-are/18.5`
 
-**Update: as of July 22 2024, all HPC nodes have been switched to RHEL 9.2 and cannot run Stata. HPC support is looking into recompiling Stata on RHEL.**
+Scripts written for Stata 17 or 18 should run fine as long as you update the module load line.
 
 # Stata examples
 
 ## Basic stata example 
 
-File called `submit.csh` 
+File called `submit.csh` : 
 
 ~~~
 #!/bin/tcsh
 #BSUB -W 120                   # amount of time (minutes)
 #BSUB -n 4                     # number of cores (are stata18 mp has 4)
-#BSUB -R "span[hosts=1]"       #all 4 cores on same node
-##BSUB -R "rusage[mem=??GB]"   #Specify maximum memory required
-##BSUB -x                      #Use exclusive only if necessary 
+#BSUB -R "span[hosts=1]"       # all 4 cores on same node
+#BSUB -R "rusage[mem=8GB]"     # Specify maximum memory required
+##BSUB -x                      # Use exclusive only if necessary 
 #BSUB -J logitfe               # helpful name 
 #BSUB -o %J.out
 #BSUB -e %J.err
-module load stata-are/18
+module load stata-are/18.5
 nohup stata-mp -b do code/logitfe-robustness.do &
 ~~~
 
@@ -42,13 +42,13 @@ File `submit3.csh`
 #!/bin/tcsh
 #BSUB -W 120
 #BSUB -n 4                     # number of cores (stata-mp has 4)
-#BSUB -R "span[hosts=1]"       #all 4 cores on same node
+#BSUB -R "span[hosts=1]"       # all 4 cores on same node
 #BSUB -J logitfe
-##BSUB -R "rusage[mem=??GB]"   #Specify maximum memory required
-##BSUB -x                      #Use exclusive only if necessary 
+#BSUB -R "rusage[mem=8GB]"     # Specify maximum memory required
+##BSUB -x                      # Use exclusive only if necessary 
 #BSUB -o %J.out
 #BSUB -e %J.err
-module load stata-are/18
+module load stata-are/18.5
 
 nohup stata-mp -b do code/dataprep.do 
 
