@@ -104,9 +104,9 @@ and you want to install `estout` so that it is accessible to myProject and your 
 2. in your top-level directory, add a `profile.do` file with the following:
 ~~~~
 // Keep user-written ado-files (incl SSC) local
-sysdir set PLUS code/ado/plus
-sysdir set PERSONAL code/ado/personal
-sysdir set OLDPLACE code/ado
+sysdir set PLUS ado/plus
+sysdir set PERSONAL ado/personal
+sysdir set OLDPLACE ado
 ~~~~
 
 3. Start a short interactive session on a compute node, following the instructions under "Interactive job" here: https://hpc.ncsu.edu/Documents/LSF.php
@@ -131,13 +131,15 @@ and that your PERSONAL and PLUS ado-paths are now local:
    STATA:  /usr/local/apps/stata-are/stata18.5/
     BASE:  /usr/local/apps/stata-are/stata18.5/ado/base/
     SITE:  /usr/local/apps/stata-are/ado/
-    PLUS:  code/ado/plus/
-PERSONAL:  code/ado/personal/
-OLDPLACE:  code/ado/
+    PLUS:  ado/plus/
+PERSONAL:  ado/personal/
+OLDPLACE:  ado/
 ~~~~
 
 5. It is difficult to use the usual tools like `ssc install` and `net install` on the HPC (see https://www.stata.com/support/faqs/web/using-stata-with-proxy-server/), so now you will need to copy over the package manually from your local PC. To be sure that you get all the components and any dependencies, it is best to uninstall and reinstall the package locally, or create a clean directory and install a fresh version there. Be sure to copy over the subfolder structure, i.e. don't just copy over `estout.ado` to ado/plus, you need to be sure it is in ado/plus/e, which is where Stata will expect it to be.
 
-For user-written files from SSC, you can usually see the full list of files here by finding the corresponding `.pkg` file here http://fmwww.bc.edu/repec/bocode/, for example http://fmwww.bc.edu/repec/bocode/e/estout.pkg
+For user-written files from SSC, you can usually see the full list of files here by finding the corresponding `.pkg` file here http://fmwww.bc.edu/repec/bocode/, for example http://fmwww.bc.edu/repec/bocode/e/estout.pkg, which you can view from your local Stata by entering
+
+`net describe estout`
 
 6. Now you should be able to use estout:
