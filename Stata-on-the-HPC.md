@@ -83,3 +83,18 @@ module load stata-are/17
 
 nohup /usr/local/apps/stata-are/stata17/stata-mp -b do myDoFile.do 
 ~~~~
+
+# User-written commands 
+
+Because HPC Stata "lives" in a place where you do not have write permissions, you will need to install user-written ado files (e.g., the incomparable `estout`) in a place where you *do* have write permissions, and tell Stata where to look.
+
+Suppose that your "top-level" directory is
+
+`/rs1/researchers/u/username` 
+
+you are working in a `myProject` subdirectory,
+
+`/rs1/researchers/u/username\myProject`,
+
+and you want to install `estout` so that it is accessible to myProject and your other projects.
+
