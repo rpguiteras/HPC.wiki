@@ -67,9 +67,19 @@ Stata is reasonably "backwards-compatible," i.e., code written in earlier versio
 If you want to call Stata 18.0 specifically, you should include the following in your csh-file:
 
 ~~~~
-
 module is-loaded stata-are/18.5 && module unload stata-are/18.5
 module is-loaded stata-are/17 && module unload stata-are/17
 module load stata-are/18
 
+nohup stata-mp -b do myDoFile.do 
+~~~~
+
+If you want to call Stata 17.0 specifically, you should include the following in your csh-file:
+
+~~~~
+module is-loaded stata-are/18.5 && module unload stata-are/18.5
+module is-loaded stata-are/18 && module unload stata-are/18
+module load stata-are/17
+
+nohup /usr/local/apps/stata-are/stata17/stata-mp -b do myDoFile.do 
 ~~~~
