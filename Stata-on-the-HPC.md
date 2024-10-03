@@ -94,7 +94,7 @@ Suppose that your "top-level" directory is
 
 you are working in a `myProject` subdirectory,
 
-`/rs1/researchers/u/username\myProject`,
+`/rs1/researchers/u/username/myProject`,
 
 and you want to install `estout` so that it is accessible to myProject and your other projects.
 
@@ -103,7 +103,6 @@ and you want to install `estout` so that it is accessible to myProject and your 
 
 2. in your top-level directory, add a `profile.do` file with the following:
 ~~~~
-// Keep user-written ado-files (incl SSC) local
 sysdir set PLUS ado/plus
 sysdir set PERSONAL ado/personal
 sysdir set OLDPLACE ado
@@ -111,7 +110,7 @@ sysdir set OLDPLACE ado
 
 3. Start a short interactive session on a compute node, following the instructions under "Interactive job" here: https://hpc.ncsu.edu/Documents/LSF.php
 
-`bsub -Is -n 4 -R "span[hosts=1]" -W 10 bash`
+`bsub -Is -n 4 -R "span[hosts=1]" -W 20 bash`
 
 4. Open an interactive Stata session -- the specific version you call should not matter.
 
@@ -122,7 +121,7 @@ stata-mp
 
 Note that the first thing Stata does is run your `profile`:
 
-`Running /rs1/researchers/r/rpguiter/profile.do ...`
+`Running /rs1/researchers/u/username/profile.do ...`
 
 and that your PERSONAL and PLUS ado-paths are now local:
 
@@ -142,4 +141,21 @@ For user-written files from SSC, you can usually see the full list of files here
 
 `net describe estout`
 
-6. Now you should be able to use estout:
+6. Check that estout is installed:
+
+~~~~
+. which estout
+ado/plus/e/estout.ado
+*! version 3.31  26apr2022  Ben Jann
+~~~~
+
+7. Now, when you start Stata from your top-level directory, Stata will be able to find estout, because it will run profile.do. However, if you start Stata from your myProject directory, Stata will not know where estout is. You need to add a slightly modified profile.do in myProject:
+
+~~~~
+sysdir set PLUS ../ado/plus
+sysdir set PERSONAL ../ado/personal
+sysdir set OLDPLACE ../ado
+~~~~
+
+Now Stata will know where to look.
+
