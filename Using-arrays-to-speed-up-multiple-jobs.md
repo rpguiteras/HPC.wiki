@@ -24,5 +24,12 @@ We submit this array of jobs on the cluster as usual:
 
 `bsub < array-index.csh`
 
-Note on using arrays with Stata `parallel`
+# Note on using arrays in Stata with `parallel`
+
+The fact that many jobs may be run at the same instant (within the same second) can cause errors when using `parallel`. See this issue on the `parallel` GitHub page:
+
+https://github.com/gvegayon/parallel/issues/113
+
+An ado-file with suitably modified code is here: [`sim_menzel_wrapper_parallel.ado`](https://raw.githubusercontent.com/rpguiteras/HPC/refs/heads/main/arrays/sim_menzel_wrapper_parallel.ado)
+
 
