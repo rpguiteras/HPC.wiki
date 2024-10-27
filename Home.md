@@ -54,6 +54,9 @@ Specific topics
 
 8. [Stata-specific material](Stata-on-the-HPC)
 
+9. [Using arrays to speed up multiple jobs](Using-arrays-to-speed-up-multiple-jobs)
+
+
 
 
 
