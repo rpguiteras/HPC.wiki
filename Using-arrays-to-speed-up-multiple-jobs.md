@@ -1,3 +1,5 @@
+# Basics
+
 You will likely reduce turnaround time if you can break up jobs into small pieces. That is, it is easier for the cluster to schedule many small jobs rather than a few large jobs. For example, rather than request one block of 32 cores for 24 hours, you will find your jobs scheduled more quickly if you request 96 separate blocks of 4 cores for 2 hours each.
 
 LSF [arrays](https://www.hpc.dtu.dk/?page_id=1434) can help you accomplish this. 
@@ -8,6 +10,8 @@ https://hpc.ncsu.edu/Documents/lsf_scripts.php
 
 https://www.hpc.dtu.dk/?page_id=1434
 
+# Stata example
+
 Here is an example using Stata to run 567 simulations with different parameters:
 
 First, we write [`create-index.do`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays/sim-menzel-createIndex.do) to create an index file, [`index.dta`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays/sim-menzel-index.dta), with one row per simulation, with the variables containing the parameter values for that simulation including a randomization seed.
@@ -15,3 +19,10 @@ First, we write [`create-index.do`](https://github.com/rpguiteras/HPC/raw/refs/h
 Second, we write simulation do-file [`simulate-index.do`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays/sim-menzel-simulate-index.do) to be called with an argument "`index`", which indicates which row of `index.dta` to be read for the parameters for that particular simulation.
 
 Third, we write the `.csh` files [`array-index.csh`](https://raw.githubusercontent.com/rpguiteras/HPC/refs/heads/main/arrays/sim-Menzel-array-index.csh) and [`array-index-item.csh`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays/sim-Menzel-array-index-item.csh). The first sets the parameters for each simulation (here, 4 cores on one host, up to 3 hours, up to 4 gb memory) and calls the second. The second contains the actions for the simulation.
+
+We submit this array of jobs on the cluster as usual:
+
+`bsub < array-index.csh`
+
+Note on using arrays with Stata `parallel`
+
