@@ -12,7 +12,7 @@ Popular economics programs include Julia, Mathematica, MATLAB, Python, R and SAS
 
 * Python: https://hpc.ncsu.edu/Software/Apps.php?app=Python
 
-Stata 18 package has been uploaded to HPC - access can be requested through an [access form](https://docs.google.com/forms/d/e/1FAIpQLScApRlOKLNAXAceAmeRzMEHZWjOjWucI2-hEtYZE7oMQZoWAg/viewform)
+Stata 18.5 is available to ARE - access can be requested through an [access form](https://docs.google.com/forms/d/e/1FAIpQLScApRlOKLNAXAceAmeRzMEHZWjOjWucI2-hEtYZE7oMQZoWAg/viewform)
 
 Once ARE IT support has given you access to the Stata 18 module, you load it with
 
