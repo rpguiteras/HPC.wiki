@@ -135,11 +135,15 @@ PERSONAL:  ado/personal/
 OLDPLACE:  ado/
 ~~~~
 
-5. It is difficult to use the usual tools like `ssc install` and `net install` on the HPC (see https://www.stata.com/support/faqs/web/using-stata-with-proxy-server/), so now you will need to copy over the package manually from your local PC. To be sure that you get all the components and any dependencies, it is best to uninstall and reinstall the package locally, or create a clean directory and install a fresh version there. Be sure to copy over the subfolder structure, i.e. don't just copy over `estout.ado` to ado/plus, you need to be sure it is in ado/plus/e, which is where Stata will expect it to be.
+5. It is difficult to use the usual tools like `ssc install` and `net install` on the HPC (see https://www.stata.com/support/faqs/web/using-stata-with-proxy-server/)
 
-For user-written files from SSC, you can usually see the full list of files here by finding the corresponding `.pkg` file here http://fmwww.bc.edu/repec/bocode/, for example http://fmwww.bc.edu/repec/bocode/e/estout.pkg, which you can view from your local Stata by entering
+    5.a. My preferred option is to create an ado folder on your local PC, make it a GitHub repo, install the ado-files locally, then use GitHub to sync to your research storage.
 
-`net describe estout`
+    5.b. Alternatively, you can copy over the package manually from your local PC. To be sure that you get all the components and any dependencies, it is best to uninstall and reinstall the package locally, or create a clean directory and install a fresh version there. Be sure to copy over the subfolder structure, i.e. don't just copy over `estout.ado` to ado/plus, you need to be sure it is in ado/plus/e, which is where Stata will expect it to be.
+
+    For user-written files from SSC, you can usually see the full list of files here by finding the corresponding `.pkg` file here http://fmwww.bc.edu/repec/bocode/, for example http://fmwww.bc.edu/repec/bocode/e/estout.pkg, which you can view from your local Stata by entering
+
+    `net describe estout`
 
 6. Check that estout is installed:
 
