@@ -12,7 +12,9 @@ https://www.hpc.dtu.dk/?page_id=1434
 
 # Stata example
 
-Here is an example using Stata to run 567 simulations with different parameters:
+See the files in [`HPC/arrays`](https://github.com/rpguiteras/HPC/tree/6fc69169ab518fe941a838dbc907fa798f6ba56a/arrays): https://github.com/rpguiteras/HPC/tree/6fc69169ab518fe941a838dbc907fa798f6ba56a/arrays
+
+In this example, we run 27 simulations with different parameters. Each simulation is split up into 64 pieces.
 
 First, we write [`create-index.do`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays/sim-menzel-createIndex.do) to create an index file, [`index.dta`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays/sim-menzel-index.dta), with one row per simulation, with the variables containing the parameter values for that simulation including a randomization seed.
 
