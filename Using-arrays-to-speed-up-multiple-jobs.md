@@ -27,6 +27,8 @@ We submit this array of jobs on the cluster as usual:
 
 `bsub < sim-Menzel-bsbc-array.csh`
 
+Finally, after all 64 pieces of a simulation are done, we will need to combine the 64 `.dta`-files. This is easy to do in Stata with an `append` loop, see `sim-menzel-bsbc-compile-index.do`.
+
 # Note on using arrays in Stata with `parallel`
 
 The fact that many jobs may be run at the same instant (within the same second) can cause errors when using `parallel`. See this issue on the `parallel` GitHub page:
