@@ -16,7 +16,7 @@ https://www.hpc.dtu.dk/?page_id=1434
 
 See the files in [`HPC/arrays`](https://github.com/rpguiteras/HPC/tree/6fc69169ab518fe941a838dbc907fa798f6ba56a/arrays): https://github.com/rpguiteras/HPC/tree/6fc69169ab518fe941a838dbc907fa798f6ba56a/arrays
 
-In this example, we run 27 simulations with different parameters. Each simulation is split up into 64 pieces.
+In this example, we run 27 simulations with different parameters. Each simulation is split up into 64 pieces, with each piece using 4 cores.
 
 First, `sim-menzel-bsbc-create-index.do` creates an index file, `sim-menzel-bsbc-index.dta`, with 64 rows per simulation, with the variables containing the parameter values for that simulation including a randomization seed. We use the same set of 64 seeds for all simulations. We obtained these from https://www.random.org/integers/, drawing uniformly from integers in the range 1 to 1,000,000,000. Because these are drawn with replacement, there is a small (6.556e-07 [?](https://en.wikipedia.org/wiki/Birthday_problem)) chance of a repeat, so quickly check that the seeds are unique. (Why do we do it this way? To avoid the errors mentioned here: [R - set seed](https://www.stata.com/manuals/rsetseed.pdf).)
 
