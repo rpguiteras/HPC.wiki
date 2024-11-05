@@ -2,6 +2,8 @@
 
 You will likely reduce turnaround time if you can break up jobs into small pieces. That is, it is easier for the cluster to schedule many small jobs rather than a few large jobs. For example, rather than request one block of 32 cores for 24 hours, you will find your jobs scheduled more quickly if you request 96 separate blocks of 4 cores for 2 hours each.
 
+ARE has 4-core Stata on the HPC so a minimum of 4 cores seems sensible.
+
 LSF [arrays](https://www.hpc.dtu.dk/?page_id=1434) can help you accomplish this. 
 
 Here are two useful help pages:
