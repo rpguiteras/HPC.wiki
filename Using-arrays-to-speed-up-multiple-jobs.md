@@ -18,13 +18,13 @@ In this example, we run 27 simulations with different parameters. Each simulatio
 
 First, `sim-menzel-bsbc-create-index.do` creates an index file, `sim-menzel-bsbc-index.dta`, with 64 rows per simulation, with the variables containing the parameter values for that simulation including a randomization seed. We use the same set of 64 seeds for all simulations. We obtained these from https://www.random.org/integers/, drawing uniformly from integers in the range 1 to 1,000,000,000. Because these are drawn with replacement, there is a small (6.556e-07 [?](https://en.wikipedia.org/wiki/Birthday_problem)) chance of a repeat, so quickly check that the seeds are unique. (Why do we do it this way? To avoid the errors mentioned here: [R - set seed](https://www.stata.com/manuals/rsetseed.pdf).)
 
-Second, we write simulation do-file [`simulate-index.do`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays/sim-menzel-simulate-index.do) to be called with an argument "`index`", which indicates which row of `index.dta` to be read for the parameters for that particular simulation.
+Second, we write our simulation do-file `sim-menzel-bsbc-simulate-index.do` to be called with an argument "`index`", which indicates which row of `sim-menzel-bsbc-index.dta` to read for the parameters and the seed for that particular simulation.
 
-Third, we write the `.csh` files [`array-index.csh`](https://raw.githubusercontent.com/rpguiteras/HPC/refs/heads/main/arrays/sim-Menzel-array-index.csh) and [`array-index-item.csh`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays/sim-Menzel-array-index-item.csh). The first sets the parameters for each simulation (here, 4 cores on one host, up to 3 hours, up to 4 gb memory) and calls the second. The second contains the actions for the simulation.
+Third, we write the `.csh` files `sim-Menzel-bsbc-array.csh` and `sim-Menzel-bsbc-array-item.csh`. The first sets the parameters for each simulation (here, 4 cores on one host, up to 24 hours, up to 4 gb memory) and calls the second. The second contains the actions for the simulation.
 
 We submit this array of jobs on the cluster as usual:
 
-`bsub < array-index.csh`
+`bsub < sim-Menzel-bsbc-array.csh`
 
 # Note on using arrays in Stata with `parallel`
 
@@ -32,6 +32,6 @@ The fact that many jobs may be run at the same instant (within the same second) 
 
 https://github.com/gvegayon/parallel/issues/113
 
-An ado-file with suitably modified code is here: [`sim_menzel_wrapper_parallel.ado`](https://raw.githubusercontent.com/rpguiteras/HPC/refs/heads/main/arrays/sim_menzel_wrapper_parallel.ado)
+An ado-file with suitably modified code is here: [`bootstrap_bias_correction.ado`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays/bootstrap_bias_correction.ado). 
 
 
