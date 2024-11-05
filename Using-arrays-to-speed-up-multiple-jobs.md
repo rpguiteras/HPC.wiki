@@ -1,8 +1,6 @@
 # Basics
 
-You will likely reduce turnaround time if you can break up jobs into small pieces. That is, it is easier for the cluster to schedule many small jobs rather than a few large jobs. For example, rather than request one block of 32 cores for 24 hours, you will find your jobs scheduled more quickly if you request 96 separate blocks of 4 cores for 2 hours each.
-
-ARE has 4-core Stata on the HPC so a minimum of 4 cores seems sensible.
+You can reduce turnaround time by breaking up jobs into small pieces. That is, it is easier for the cluster to schedule many small jobs rather than a few large jobs. For example, rather than request one block of 32 cores for 24 hours, you will find your jobs scheduled more quickly if you request 64 separate blocks of 4 cores for 4 hours each.
 
 LSF [arrays](https://www.hpc.dtu.dk/?page_id=1434) can help you accomplish this. 
 
@@ -16,7 +14,8 @@ https://www.hpc.dtu.dk/?page_id=1434
 
 See the files in [`HPC/arrays`](https://github.com/rpguiteras/HPC/tree/6fc69169ab518fe941a838dbc907fa798f6ba56a/arrays): https://github.com/rpguiteras/HPC/tree/6fc69169ab518fe941a838dbc907fa798f6ba56a/arrays
 
-In this example, we run 27 simulations with different parameters. Each simulation is split up into 64 pieces, with each piece using 4 cores.
+In this example, we run 27 simulations with different parameters. Each simulation is split up into 64 pieces, with each piece using 4 cores. (ARE has 4-core Stata on the HPC so a minimum "block size" of 4 cores seems sensible.)
+
 
 First, `sim-menzel-bsbc-create-index.do` creates an index file, `sim-menzel-bsbc-index.dta`, with 64 rows per simulation, with the variables containing the parameter values for that simulation including a randomization seed. We use the same set of 64 seeds for all simulations. We obtained these from https://www.random.org/integers/, drawing uniformly from integers in the range 1 to 1,000,000,000. Because these are drawn with replacement, there is a small (6.556e-07 [?](https://en.wikipedia.org/wiki/Birthday_problem)) chance of a repeat, so quickly check that the seeds are unique. (Why do we do it this way? To avoid the errors mentioned here: [R - set seed](https://www.stata.com/manuals/rsetseed.pdf).)
 
