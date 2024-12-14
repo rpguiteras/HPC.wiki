@@ -37,4 +37,30 @@ https://github.com/gvegayon/parallel/issues/113
 
 An ado-file with suitably modified code is here: [`bootstrap_bias_correction.ado`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays/bootstrap_bias_correction.ado). 
 
+# Other issues 
+
+Occasionally a job in an array will crash even if the code is sound and 99%+ of the other jobs in the array complete successfully. Usually this is just gremlins, e.g., some kind of I/O error or file conflict.
+
+This will not always be flagged as an error to the HPC, i.e., your job's `.err` file will be empty. So, at the end of each array, you should check a few things (in addition to any non-empty `.err` files):
+
+1. you have the expected number of output files, that they are the expected size, etc. 
+
+2. Sort your HPC `.out` files by size, often the ones that crash will be slightly shorter than the successful ones. 
+
+3. Check that the `.do` and `-TEMP.scml` files in the `temp` directory have been erased - old copies lingering can be a sign that a job crashed.
+
+4. Check that as many of the batch `.log` files were created as expected, and see if there are any that are noticeably shorter than the rest.
+
+If you find that a handful of jobs have crashed, you can create a "cleanup" version of your `.csh` file that runs just those items in the array. So, if items 103 and 1112 from `sim-Menzel-bsbc-array.csh` crashed, copy `sim-Menzel-bsbc-array.csh` to `sim-Menzel-bsbc-array-cleanup.csh` and replace 
+
+`#BSUB -J bsbcBeta4[1-1728]   #job name AND job array`
+
+with 
+
+`#BSUB -J bsbcBeta4[103,1112]   #job name AND job array`
+
+then
+
+`bsub < sim-Menzel-bsbc-array-cleanup.csh`
+
 
