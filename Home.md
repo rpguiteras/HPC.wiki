@@ -36,6 +36,8 @@ See [Running jobs](Running-jobs) for more information on LSF / .csh scripts and 
 
 # Links to more detailed information
 
+ARE-specific information: https://areit.wordpress.ncsu.edu/hpc-high-performance-computing/
+
 Overview from OIT: [Getting Started on Hazel](https://hpc.ncsu.edu/Documents/GetStarted.php)
 
 Specific topics
