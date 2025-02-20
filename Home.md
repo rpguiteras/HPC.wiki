@@ -6,7 +6,7 @@ The three most important things to note when getting started are
 
 1. only faculty / PIs have automatic access. Students will need to request access through their advisor / PI, and this can take a little time. See [https://hpc.ncsu.edu/Accounts/GetAccess.php](https://hpc.ncsu.edu/Accounts/GetAccess.php)
 
-2. base storage on the cluster is fairly limited (1GB). There is a lot of "scratch" space (10TB per project), and you can link to OIT Research Storage (2TB for faculty by default), but this takes a little time and effort to set up. See [https://hpc.ncsu.edu/Accounts/GetAccess.php](https://hpc.ncsu.edu/Accounts/GetAccess.php)
+2. base storage on the cluster is fairly limited (1GB). See [https://hpc.ncsu.edu/Documents/Storage.php](https://hpc.ncsu.edu/Documents/Storage.php) for information on storage. There is a lot of "scratch" space (10TB per project), but this is not backed up. You can link to OIT Research Storage (2TB for faculty by default), but this takes a little time and effort to set up. 
 
 3. ARE users have access to an ARE-only node, in addition to the general resources provided by HPC. *After you have set up your HPC account* (see item 1 above), you can use the [HPC (ARE) Access Form](https://forms.gle/FCNomEpv7Q1i5aUt7) to submit your request for access to the ARE node.
 
