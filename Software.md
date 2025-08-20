@@ -27,3 +27,9 @@ More detailed guidance for installing software: [https://hpc.ncsu.edu/Software/i
 Conda is an open source package management system that can be used on HPC:
 
 [https://hpc.ncsu.edu/Software/Apps.php?app=Conda](https://hpc.ncsu.edu/Software/Apps.php?app=Conda)
+
+# Adding modules and packages 
+
+HPC software may "live" in a place where you do not have write permissions. This can make it difficult to add non-standard modules or packages.
+
+For an example of how to address this in Stata, see [User-Written Commands](https://github.com/rpguiteras/HPC/wiki/Stata-on-the-HPC#user-written-commands) on the [Stata on the HPC](https://github.com/rpguiteras/HPC/wiki/Stata-on-the-HPC) page. Similar workarounds may be necessary for other programs -- examples would be welcome.
