@@ -60,26 +60,16 @@ See [Using parallel and cmd_list on HPC (Stata)](Using-parallel-and-cmd_list-on-
 
 # Versions of Stata
 
-As of August 2025, ARE users have access to Stata 18.0, 18.5 and 19.5. All are 4-core MP.
+As of August 2025, ARE users have access to Stata 18.5 and 19.5. Both are 4-core MP.
 
 Stata is reasonably "backwards-compatible," i.e., code written in earlier versions should run fine in newer versions. This is especially true if you start your do-files and programs (ado-files) with a `version` statement. There may be minor numerical differences in results, for example if a bug has been fixed. You may also get a warning message that you are using an outdated command or syntax, it is a good idea to look into this carefully to see if you really want to do things the old way or if it would be better to update your code. A great example of this is how the syntax for `merge` has evolved over the years.
-
-If you want to call Stata 18.0 specifically, you should include the following in your csh-file:
-
-~~~~
-module is-loaded stata-are/18.5 && module unload stata-are/18.5
-module is-loaded stata-are/19 && module unload stata-are/19
-module load stata-are/18
-
-nohup stata-mp -b do myDoFile.do 
-~~~~
 
 If you want to call Stata 18.5 specifically, you should include the following in your csh-file:
 
 ~~~~
-module is-loaded stata-are/18 && module unload stata-are/18
+
 module is-loaded stata-are/19 && module unload stata-are/19
-module load stata-are/18.5
+module load stata-are/18
 
 nohup stata-mp -b do myDoFile.do 
 ~~~~
