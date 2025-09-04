@@ -30,7 +30,9 @@ For advice on LSF queues and resources, see ["LSF Resources"](https://hpc.ncsu.e
 
     You should request slightly _less_ than the maximum capacity of a machine just to be on the safe side. For example, as noted [here](https://hpc.ncsu.edu/Documents/memory.php), the OS uses some memory so, for example, if you want to be sure your job will fit on a 128GB machine you should request no more than 120GB. If you are going to be using close to the full capacity of a machine you should use the `-x` ("exclusive") option in your csh file -- see ["When to use -x"](https://hpc.ncsu.edu/Documents/memory.php).
 
-* Be sure you are using Unix-style EOL. For example, in Notepad++, switch `Windows (CR LF)` to `Unix (LF)` (Edit - EOL Conversion - Unix (LF))
+* Be sure you are using Unix-style EOL. GitHub usually handles this conversion pretty well. Or, in Notepad++, switch `Windows (CR LF)` to `Unix (LF)` (Edit - EOL Conversion - Unix (LF))
 
-![image](https://media.github.ncsu.edu/user/29171/files/fc5702dd-49d7-4ec4-84a6-65ff58b31fba)
+
+* You can reduce turnaround time by breaking up jobs into small pieces. That is, it is easier for the cluster to schedule many small jobs rather than a few large jobs. For example, rather than request one block of 32 cores for 24 hours, you will find your jobs scheduled more quickly if you request 64 separate blocks of 4 cores for 4 hours each.
+ LSF [arrays](https://www.hpc.dtu.dk/?page_id=1434) can help you accomplish this. See the [arrays](https://github.com/rpguiteras/HPC/wiki/Using-arrays-to-speed-up-multiple-jobs) page on this wiki.
 
