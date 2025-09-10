@@ -2,7 +2,7 @@ Welcome to the ARE-HPC wiki. This page collects basic information on using ARE's
 
 # Getting started
 
-The three most important things to note when getting started are
+The four most important things to note when getting started are
 
 1. only faculty / PIs have automatic access. Students will need to request access through their advisor / PI, and this can take a little time. See [https://hpc.ncsu.edu/Accounts/GetAccess.php](https://hpc.ncsu.edu/Accounts/GetAccess.php)
 
@@ -11,6 +11,8 @@ The three most important things to note when getting started are
 3. ARE users have access to an ARE-only node, in addition to the general resources provided by HPC. *After you have set up your HPC account* (see item 1 above), you can use the [HPC (ARE) Access Form](https://forms.gle/FCNomEpv7Q1i5aUt7) to submit your request for access to the `are` node.
 
     Note -- the `are` node has 64 cores, and users on the `are` node are limited to 16 cores at a time. If you require or would benefit from more cores, use the general HPC resources (limit of 1,024 cores at a time, although you may never hit this limit since your jobs will typically not all be given highest priority at the same time unless overall HPC use is low).
+
+4. To make most effective use of the cluster, it's important to understand (a) the processors on the cluster are not all *that* powerful or fast, the main benefit of using the cluster is that you can use a lot of them and (b) it is easier to access the cluster's resources by requesting many small (in terms of time, memory and especially number of cores) jobs rather than a few large jobs. If your software supports parallelization / distributed memory (for example, R), use the HPC's built-in parallel job features described [here](https://hpc.ncsu.edu/Guide/step6.php) and [here](https://hpc.ncsu.edu/Documents/paralleljobs.php). If not (for example, Stata), you can replicate some features of distributed memory using  [LSF arrays](https://www.hpc.dtu.dk/?page_id=1434). See [Using arrays to speed up multiple jobs](https://github.com/rpguiteras/HPC/wiki/Using-arrays-to-speed-up-multiple-jobs) for an example in Stata.
 
 ## Users unfamiliar with cluster computing
 
