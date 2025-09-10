@@ -4,6 +4,8 @@ Vega Yon GG, Quistorff B. parallel: A command for parallel computing. The Stata 
 
 Note that all this is preliminary and could be incorrect, we are learning-by-doing.
 
+Combining `parallel` with LSF arrays is likely the most effective way to take advantage of the HPC's capacity. See the [Wiki page on arrays](https://github.com/rpguiteras/HPC/wiki/Using-arrays-to-speed-up-multiple-jobs).
+
 # Basic steps
 
 1. Read the [readme](https://github.com/gvegayon/parallel#readme) for parallel to get familiar with it. The [paper](https://doi.org/10.1177/1536867X19874242) is helpful if you want more details.
