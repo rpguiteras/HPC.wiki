@@ -17,12 +17,14 @@ Project dashboard through HPC Projects:
 
 
 Click through to project to manage access.
+![image](https://github.com/user-attachments/assets/4591e3ae-4e7c-4d48-b239-433b1a08cb1d)
 
-![image](https://media.github.ncsu.edu/user/29171/files/51b7d621-10f4-4138-a713-01924ec8be64)
+https://media.github.ncsu.edu/user/29171/files/51b7d621-10f4-4138-a713-01924ec8be64)
 
 Add the group name (`arehpctutorial` here) and the unity ID of the person you want to add (here `bnikifo`), then `Create`:
 
-![image](https://media.github.ncsu.edu/user/29171/files/9c293db2-1859-417f-92f6-e8c63429c81c)
+![image](https://github.com/user-attachments/assets/4127023f-67e1-42bc-9e4a-ee8d64a26e80)
+
+![image](https://github.com/user-attachments/assets/73604abd-68af-4ed9-bf9c-f6230fe50277)
 
 
-![image](https://media.github.ncsu.edu/user/29171/files/0fe8134b-25b0-497e-89f0-7e3d40b15813)
