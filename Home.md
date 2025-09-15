@@ -1,4 +1,4 @@
-Welcome to the ARE-HPC wiki. This page collects basic information on using ARE's node on the NCSU HPC cluster.
+Welcome to the ARE-HPC wiki. This page collects basic information on using the NCSU HPC cluster.
 
 # Getting started
 
