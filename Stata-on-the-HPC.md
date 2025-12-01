@@ -1,4 +1,4 @@
-
+To access Stata on the HPC, make a request through the [access form](https://docs.google.com/forms/d/e/1FAIpQLScApRlOKLNAXAceAmeRzMEHZWjOjWucI2-hEtYZE7oMQZoWAg/viewform)
 
 # Stata examples
 
