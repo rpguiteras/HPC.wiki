@@ -86,7 +86,7 @@ It is difficult to install user-written ado-files using the usual tools like `ss
 
     `net describe estout`
 
-Here is an example. Suppose you are working in a `myProject` subdirectory,
+Here is an example of suggestion 1 above using GitHub. Suppose you are working in a `myProject` subdirectory,
 
 `/rs1/researchers/u/username/myProject`,
 
