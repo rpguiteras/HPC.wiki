@@ -12,7 +12,9 @@ The four most important things to note when getting started are
 
     Note -- the `are` node has 64 cores, and users on the `are` node are limited to 16 cores at a time. If you require or would benefit from more cores, use the general HPC resources (limit of 1,024 cores at a time, although you may never hit this limit since your jobs will typically not all be given highest priority at the same time unless overall HPC use is low).
 
-4. To make most effective use of the cluster, it's important to understand (a) the processors on the cluster are not all *that* powerful or fast, the main benefit of using the cluster is that you can use a lot of them and (b) it is easier to access the cluster's resources by requesting many small (in terms of time, memory and especially number of cores) jobs rather than a few large jobs. If your software supports parallelization / distributed memory (for example, R with the [Rmpi](https://cran.r-project.org/web/packages/Rmpi/index.html) package), use the HPC's built-in parallel job features described [here](https://hpc.ncsu.edu/Guide/step6.php) and [here](https://hpc.ncsu.edu/Documents/paralleljobs.php). If not (for example, Stata), you can replicate some features of distributed memory using  [LSF arrays](https://www.hpc.dtu.dk/?page_id=1434). See [Using arrays to speed up multiple jobs](https://github.com/rpguiteras/HPC/wiki/Using-arrays-to-speed-up-multiple-jobs) for an example in Stata. Check the [program-specific HPC page](https://hpc.ncsu.edu/Software/Software.php) for more information on parallelization with your software.
+4. To make most effective use of the cluster, it's important to understand (a) the processors on the cluster are not all *that* powerful or fast, the main benefit of using the cluster is that you can use a lot of them and (b) it is easier to access the cluster's resources by requesting many small (in terms of time, memory and especially number of cores) jobs rather than a few large jobs. If your software supports parallelization / distributed memory (for example, R with the [Rmpi](https://cran.r-project.org/web/packages/Rmpi/index.html) package), use the HPC's built-in parallel job features described [here](https://hpc.ncsu.edu/Guide/step6.php) and [here](https://hpc.ncsu.edu/Documents/paralleljobs.php). If not (for example, Stata), you can replicate some features of distributed memory using Slurm [array jobs](https://hpc.ncsu.edu/RunningJobs/Arrays.php). See [Using arrays to speed up multiple jobs](Using-arrays-to-speed-up-multiple-jobs) for an example in Stata. Check the [program-specific HPC page](https://hpc.ncsu.edu/Software/Software.php) for more information on parallelization with your software.
+
+> **Scheduler transition:** NCSU is retiring the LSF scheduler in favor of Slurm by Dec 16-17, 2026. This wiki's pages now describe Slurm. If you specifically need the old LSF instructions, or want to know which scheduler to use during the transition, see [LSF to Slurm transition](LSF-to-Slurm-Transition) and [Archived LSF material](Archived-LSF-Material).
 
 ## Users unfamiliar with cluster computing
 
@@ -34,9 +36,9 @@ If you are already familiar with cluster computing, linux, etc., you may want to
 
 However, the OIT [Quick Start Tutorial](https://hpc.ncsu.edu/Guide/) and the REPORTER [HPC Workshop](https://reporter.ncsu.edu/link/courseview?courseID=OIT-HPCHen-Basic&deptName=OIT) referenced above are nice refreshers.
 
-The important thing to note is that you do not run jobs directly at your login prompt. Rather, you write an LSF batch script (a.k.a. .csh) to handle running your job and then submit that script to the cluster. The script contains certain parameters affect the amount of memory you are requesting from the cluster, etc.
+The important thing to note is that you do not run jobs directly at your login prompt. Rather, you write a Slurm batch script (a `.sh` script with `#SBATCH` directives) to handle running your job and then submit that script to the cluster with `sbatch`. The script contains certain parameters affect the amount of memory you are requesting from the cluster, etc.
 
-See [Running jobs](Running-jobs) for more information on LSF / .csh scripts and submitting jobs.
+See [Running jobs](Running-jobs) for more information on Slurm / .sh scripts and submitting jobs.
 
 # Links to more detailed information
 
@@ -63,6 +65,10 @@ Specific topics
 8. [Stata-specific material](Stata-on-the-HPC)
 
 9. [Using arrays to speed up multiple jobs](Using-arrays-to-speed-up-multiple-jobs)
+
+10. [LSF to Slurm transition](LSF-to-Slurm-Transition)
+
+11. [Archived LSF material](Archived-LSF-Material)
 
 
 

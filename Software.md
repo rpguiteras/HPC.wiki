@@ -31,3 +31,39 @@ HPC software may "live" in a place where you do not have write permissions. This
 For an example of how to address this in Stata, see [User-Written Commands](https://github.com/rpguiteras/HPC/wiki/Stata-on-the-HPC#user-written-commands) on the [Stata on the HPC](https://github.com/rpguiteras/HPC/wiki/Stata-on-the-HPC) page. Similar workarounds may be necessary for other programs -- examples would be welcome.
 
 Be sure to check the HPC resource page for the program you are using. For example, the [HPC R page](https://hpc.ncsu.edu/Software/Apps.php?app=R) discusses installing R packages through Conda (the method they recommend) or `install.packages`.
+
+# Notes on installing software
+
+Set pip and conda installation directories to share, home will fill up quickly
+
+https://hpc.ncsu.edu/Software/Apps.php?app=Conda
+
+
+
+https://hpc.ncsu.edu/Software/python_cache_directory.php
+
+~~~
+mkdir -p /share/$GROUP/$USER/pip/cache
+pip config set global.cache-dir "/share/$GROUP/$USER/pip/cache"
+~~~
+
+https://hpc.ncsu.edu/Storage/Quotas.php
+
+Even so some programs may try to cache files in `$HOME`
+
+For Rust cache
+
+https://stackoverflow.com/a/62801744
+
+Before installing rust
+
+~~~
+export CARGO_HOME=/path/to/your/custom/location
+export RUSTUP_HOME=/path/to/your/custom/location
+export PATH=$PATH:$CARGO_HOME/bin
+source ~/.bashrc
+~~~
+
+for `puccinialin `
+
+`export XDG_CACHE_HOME="/path/to/your/large/storage/dir"`

@@ -1,10 +1,12 @@
+> NCSU Hazel is transitioning from LSF to Slurm (all nodes move to Slurm by Dec 16-17, 2026). This page now describes **Slurm**. If you still need the previous LSF instructions, see [LSF-Using-parallel-and-cmd_list-on-HPC-(Stata)](LSF-Using-parallel-and-cmd_list-on-HPC-(Stata)) (archived). For the migration timeline and guidance on which scheduler to use, see [LSF to Slurm transition](LSF-to-Slurm-Transition).
+
 User-written `parallel` and `cmd_list` are convenient ways to take advantage of HPC's parallel computing capacity in Stata.
 
 Vega Yon GG, Quistorff B. parallel: A command for parallel computing. The Stata Journal. 2019;19(3):667-684. doi:10.1177/1536867X19874242
 
 Note that all this is preliminary and could be incorrect, we are learning-by-doing.
 
-Combining `parallel` with LSF arrays is likely the most effective way to take advantage of the HPC's capacity. See the [Wiki page on arrays](https://github.com/rpguiteras/HPC/wiki/Using-arrays-to-speed-up-multiple-jobs).
+Combining `parallel` with Slurm arrays is likely the most effective way to take advantage of the HPC's capacity. See the [Wiki page on arrays](Using-arrays-to-speed-up-multiple-jobs).
 
 # Basic steps
 
@@ -21,19 +23,13 @@ Combining `parallel` with LSF arrays is likely the most effective way to take ad
 
 3. Learn generally about parallel jobs on the HPC:
 
-    https://hpc.ncsu.edu/Documents/paralleljobs.php and the documentation linked there.
+    https://hpc.ncsu.edu/RunningJobs/RunningJobs.php and the documentation linked there.
 
-    Especially useful are
+    Especially useful is the [migration guide](https://hpc.ncsu.edu/RunningJobs/Migration.php): https://hpc.ncsu.edu/RunningJobs/Migration.php
 
-    The [video](https://www.youtube.com/watch?v=0kGMP3JJkSw) from the Parallel Jobs module of the Basic HPC Workshop: https://www.youtube.com/watch?v=0kGMP3JJkSw
+4. Figure out how much time, how many cores, how much memory, etc., you will need, and then request a reasonable upper bound. Jobs requesting more resources (time, cores, memory) will wait longer in the queue. The `compute` partition's `normal` QOS allows jobs of up to 96 hours; jobs needing more time can use the `long` QOS (up to 240 hours) at possibly lower priority. See `sqos -v` for the full partition/QOS breakdown and `si` for current node/architecture availability.
 
-    Quickstart Tutorial Step 6: https://hpc.ncsu.edu/Guide/step6.php
-
-    [Template for creating an LSF batch script](https://hpc.ncsu.edu/Documents/lsf_template.php): https://hpc.ncsu.edu/Documents/lsf_template.php
-
-4. Figure out how much time, how many cores, how much memory, etc., you will need, and then request a reasonable upper bound. Jobs requesting more resources (time, cores, memory) will wait longer in the queue. All HPC machines have at least 16 cores, most have at least 32, and the maximum is 64. All HPC machines have at least 125 GB of memory. All HPC queues allow jobs of up to 96 hours. Jobs of more than 96 hours are assigned to the "long" queue and may get lower priority. 
-
-    You should request slightly _less_ than the maximum capacity of a machine just to be on the safe side. For example, as noted [here](https://hpc.ncsu.edu/Documents/memory.php), the OS uses some memory so, for example, if you want to be sure your job will fit on a 128GB machine you should request no more than 120GB. If you are going to be using close to the full capacity of a machine you should use the `-x` ("exclusive") option in your csh file -- see ["When to use -x"](https://hpc.ncsu.edu/Documents/memory.php).
+    You should request slightly _less_ than the maximum capacity of a machine just to be on the safe side. For example, as noted [here](https://hpc.ncsu.edu/Documents/memory.php), the OS uses some memory so, for example, if you want to be sure your job will fit on a 128GB machine you should request no more than 120GB. If you are going to be using close to the full capacity of a machine you should use `--exclusive` in your `.sh` file.
 
 5. Edit your do-file to use `parallel` or `cmd_list`. `parallel` and `cmd_list` will usually run fastest using one core per task. As a simple example using `cmd_list` to divide many versions of the same simulation with different parameters across 32 tasks (`parallel initialize 32`), using one core per task (`processors(1)` argument of `cmd_list`):
 
@@ -67,43 +63,42 @@ cmd_list run, parallel processors(2)
 
 This would run 16 instances of 2-core Stata-MP, using all 32 cores. The default of 1 core per task would only use 16 of the 32 available cores.
 
-6. Edit your .csh file accordingly.
+6. Edit your `.sh` file accordingly.
 
-See point #1 under "General" below about the need for consistency between the resources (esp., number of processors) you request in your .csh file and the parameters you pass to `parallel` in your do-file.
+See point #1 under "General" below about the need for consistency between the resources (esp., number of processors) you request in your `.sh` file and the parameters you pass to `parallel` in your do-file.
 
 
-# Example .csh file 
+# Example .sh file 
 
 For a do-file that creates 32 parallel tasks using 1 core each, or 16 parallel tasks using 2 cores each, etc.:
 
 ~~~~
-
-#!/bin/tcsh
-## use *two* hashes (##) for comments
-## one hash (#) will be read as a bsub parameter
-#BSUB -W 600                   ## maximum runtime MMMM (minutes) or HH:MM (hours:minutes)
-## number of cores -n must be >= num tasks * processors per task in do-file
-#BSUB -n 32                    ## number of cores 
-#BSUB -R "span[hosts=1]"       ## all cores on same node
-#BSUB -J simulation            ## convenient name for .out and .err
-#BSUB -R "rusage[mem=16GB]"   ## Specify maximum memory required
-
-#BSUB -o %J.out
-#BSUB -e %J.err
+#!/bin/bash
+## SBATCH lines below are read as sbatch parameters; a bare '#' line is a plain comment
+#SBATCH --time=10:00:00         ## maximum runtime HH:MM:SS
+## cpus-per-task must be >= num tasks * processors per task in do-file
+#SBATCH --cpus-per-task=32      ## number of cores
+#SBATCH --ntasks=1
+#SBATCH --nodes=1               ## all cores on same node
+#SBATCH --job-name=simulation   ## convenient name for .out and .err
+#SBATCH --mem=16G               ## Specify maximum memory required
+#SBATCH --partition=compute
+#SBATCH --output=%x_%j.out
+#SBATCH --error=%x_%j.err
 
 module load stata-are/18.5
 
-nohup stata-mp -b do code/sim-twostep-simulate.do 
-
+stata-mp -b do code/sim-twostep-simulate.do
 ~~~~
 
+Submit with `sbatch submit.sh` and monitor with `squeue -u $USER` or `sj JOBID`.
 
 
 # Notes and comments
 
 ## General
 
-1. You need to check that the way you set up `parallel` in your do-file is consistent with your .csh file. As noted in the example `.csh` file above, it is especially important that your .csh file requests as many cores (`#BSUB -n [num_cores]`) as the number of tasks (`parallel initialize [num_tasks]`) times number of nodes per task (`processors([proc_per_task])` argument of `cmd_list` or `parallel`) specified in your do-file.
+1. You need to check that the way you set up `parallel` in your do-file is consistent with your `.sh` file. As noted in the example `.sh` file above, it is especially important that your `.sh` file requests as many cores (`#SBATCH --cpus-per-task=[num_cores]`) as the number of tasks (`parallel initialize [num_tasks]`) times number of nodes per task (`processors([proc_per_task])` argument of `cmd_list` or `parallel`) specified in your do-file.
 
 2. You _should_ set the number of child processes explicitly in the do-file, through a call to `parallel initialize`. Using `parallel`'s default value of max(floor(num_processors*0.75),1) is not appropriate on a cluster machine.
 
@@ -113,11 +108,11 @@ nohup stata-mp -b do code/sim-twostep-simulate.do
 
 4. When deciding on the maximum runtime to request, the tradeoffs are 
 
-  - If you ask for too little time and run out of time, your job stops in whatever incomplete state it is at that moment and you may lose _all_ your results.
+  - If you ask for too little time and run out of time, your job stops in whatever incomplete state it is at that moment and you may lose _all_ your results. Note that Slurm generally enforces `--mem` more strictly than LSF did (it will OOM-kill a job that exceeds its request), so err on the side of a slightly larger memory request too.
 
   - The more time you ask for, the longer you will have to wait in the queue for your job to be run.
 
-  - All HPC machines allow jobs of up to 96 hours (5760 minutes). If you request more time, your job will be assigned to the `long` queue and have access to fewer machines. This will usually make your wait time longer.
+  - The `compute` partition's `normal` QOS allows jobs of up to 96 hours. If you request more time, your job will be assigned to the `long` QOS and have access to fewer machines. This will usually make your wait time longer.
 
 5. It's a good idea to keep a copy of one of the child log-files generated by `parallel`, just so you can check if needed, for example if you get an error or strange result. For example:
 
@@ -131,19 +126,16 @@ cap copy "`c(tmpdir)'/__pll`r(pll_id)'_do000`child_num'.log" ///
 
 ## Distributed memory
 
-  It is also possible to allow your tasks to be assigned to different nodes, using what is called "distributed memory." This should make your wait shorter. However, as of October 2023 this is not advised when using Stata with `parallel` and `cmd_list`. Essentially, Stata will not realize that it should look for the other nodes and will start all tasks on the first node. This will take up more memory / CPU than the node is expecting and can slow down other users.
+  It is also possible to allow your tasks to be assigned to different nodes, using what is called "distributed memory." This should make your wait shorter. However, as of October 2023 this is not advised when using Stata with `parallel` and `cmd_list`. Essentially, Stata will not realize that it should look for the other nodes and will start all tasks on the first node. This will take up more memory / CPU than the node is expecting and can slow down other users. Slurm's `--nodes=1` directive (used throughout this page) enforces single-node placement to avoid this.
 
 
 # More examples 
 
 ## Relatively short cmd_list job (20 minutes)
 
-.csh file `submit-simulation-onehost-test.csh`:
+`.sh` file `submit-simulation-onehost-test.sh`:
 ~~~~
-#!/bin/tcsh
-
-## use *two* hashes (##) for comments
-## one hash (#) will be read as a bsub parameter
+#!/bin/bash
 
 ## previous runs of 16 tasks, 2 cores each, 100 reps, 300-350 groups, 30-35 n_g:
 ##   requested 32 cores, 10 hours, without specifying memory 
@@ -151,21 +143,20 @@ cap copy "`c(tmpdir)'/__pll`r(pll_id)'_do000`child_num'.log" ///
 ##   requested 32 cores, 1 hour, 12 GB memory
 ##     waited 5 minutes in queue, took 20 minutes to run, max memory 7 GB
 
-#BSUB -W 1:00                   ## maximum runtime HH:MM (hours:minutes) or MM (minutes)
-                                ## most queues have limit of 96H (96:00, or 5760 minutes)
-#BSUB -n 32                     ## number of cores 
-#BSUB -R "span[hosts=1]"        ## all cores on same node
-#BSUB -J simulationOneHostTest  ## recognizable name for bjobs queries
-#BSUB -R "rusage[mem=12GB]"     ## Specify maximum memory required
-
-#BSUB -o hpc_out/%J.out
-#BSUB -e hpc_out/%J.err
-
+#SBATCH --time=01:00:00          ## maximum runtime HH:MM:SS
+                                  ## normal QOS has a 96-hour (4-day) limit
+#SBATCH --cpus-per-task=32       ## number of cores
+#SBATCH --ntasks=1
+#SBATCH --nodes=1                ## all cores on same node
+#SBATCH --job-name=simulationOneHostTest  ## recognizable name for squeue/sj queries
+#SBATCH --mem=12G                ## Specify maximum memory required
+#SBATCH --partition=compute
+#SBATCH --output=hpc_out/%x_%j.out
+#SBATCH --error=hpc_out/%x_%j.err
 
 module load stata-are/18.5
 
-nohup stata-mp -b do code/sim-twostep-simulate-test.do 
-
+stata-mp -b do code/sim-twostep-simulate-test.do
 ~~~~
 
 Key parts of do-file `sim-twostep-simulate-test.do`:
@@ -206,13 +197,9 @@ cmd_list run , parallel processors(`numCoresPerTask')
 
 ## Longer cmd_list job (8 hours)
 
-
-.csh file `submit-simulation-onehost.csh`:
+`.sh` file `submit-simulation-onehost.sh`:
 ~~~~
-#!/bin/tcsh
-
-## use *two* hashes (##) for comments
-## one hash (#) will be read as a bsub parameter
+#!/bin/bash
 
 ## previous runs: 
 ##  36 different simulations, 500 reps each
@@ -221,17 +208,19 @@ cmd_list run , parallel processors(`numCoresPerTask')
 ##   requested 24H, 32 cores, memory not specified 
 ##     waited 25 minutes, ran in 7 hours, max memory 7GB
 
-#BSUB -W 23:59                  ## maximum runtime (minutes or HH:MM)
-#BSUB -n 32                     ## number of cores 
-#BSUB -R "span[hosts=1]"        ## all cores on same node
-#BSUB -J simulationOneHost      ## recognizable name for bjobs queries
-#BSUB -R "rusage[mem=16GB]"     ## Specify maximum memory required
-#BSUB -o hpc_out/%J.out
-#BSUB -e hpc_out/%J.err
+#SBATCH --time=23:59:00          ## maximum runtime HH:MM:SS
+#SBATCH --cpus-per-task=32       ## number of cores
+#SBATCH --ntasks=1
+#SBATCH --nodes=1                ## all cores on same node
+#SBATCH --job-name=simulationOneHost      ## recognizable name for squeue/sj queries
+#SBATCH --mem=16G                ## Specify maximum memory required
+#SBATCH --partition=compute
+#SBATCH --output=hpc_out/%x_%j.out
+#SBATCH --error=hpc_out/%x_%j.err
 
 module load stata-are/18.5
 
-nohup stata-mp -b do code/sim-twostep-simulate.do 
+stata-mp -b do code/sim-twostep-simulate.do
 ~~~~
 
 Key parts of do-file `sim-twostep-simulate.do`:

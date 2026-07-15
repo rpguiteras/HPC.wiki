@@ -1,55 +1,66 @@
+> NCSU Hazel is transitioning from LSF to Slurm (all nodes move to Slurm by Dec 16-17, 2026). This page now describes **Slurm**. If you still need the previous LSF instructions, see [LSF-Stata-on-the-HPC](LSF-Stata-on-the-HPC) (archived). For the migration timeline and guidance on which scheduler to use, see [LSF to Slurm transition](LSF-to-Slurm-Transition).
+
 To access Stata on the HPC, make a request through the [access form](https://docs.google.com/forms/d/e/1FAIpQLScApRlOKLNAXAceAmeRzMEHZWjOjWucI2-hEtYZE7oMQZoWAg/viewform)
+
+Note: NCSU's general-access Slurm software page (`https://hpc.ncsu.edu/Software/Apps-slurm.php?app=Stata`) states NC State has not funded a general-pool Stata license -- only a UNCG partner project has one there. This does not affect ARE's `stata-are` module below, which is a separate departmental license, but Stata is not generally available to non-ARE HPC users.
+
+The ARE node's specific Slurm partition/QOS name is not yet published by NCSU as of 2026-07. Don't guess a partition name in your scripts -- run `sa` or `sqos -v` to see the partitions available to you, or ask HPC support (`help@ncsu.edu`) if it's unclear. The examples below use `--partition=compute` as a placeholder; substitute the correct partition once you've confirmed it.
 
 # Stata examples
 
-## Basic stata example 
+## Basic stata example
 
-File called `submit.csh` : 
+File called `submit.sh` :
 
 ~~~
-#!/bin/tcsh
-#BSUB -W 120                   # amount of time (minutes)
-#BSUB -n 4                     # number of cores (are stata18 mp has 4)
-#BSUB -R "span[hosts=1]"       # all 4 cores on same node
-#BSUB -R "rusage[mem=8GB]"     # Specify maximum memory required
-##BSUB -x                      # Use exclusive only if necessary 
-#BSUB -J logitfe               # helpful name 
-#BSUB -o %J.out
-#BSUB -e %J.err
+#!/bin/bash
+#SBATCH --time=02:00:00        # amount of time (HH:MM:SS)
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4      # number of cores (are stata18 mp has 4)
+#SBATCH --nodes=1              # all 4 cores on same node
+#SBATCH --mem=8G               # Specify maximum memory required
+##SBATCH --exclusive           # Use exclusive only if necessary
+#SBATCH --job-name=logitfe     # helpful name
+#SBATCH --partition=compute
+#SBATCH --output=%x_%j.out
+#SBATCH --error=%x_%j.err
+
 module load stata-are/19
-nohup stata-mp -b do code/logitfe-robustness.do &
+stata-mp -b do code/logitfe-robustness.do
 ~~~
 
 At HPC prompt:
 
-`bsub < submit.csh`
+`sbatch submit.sh`
 
-Then you can check progress with `bjobs`
+Then you can check progress with `squeue -u $USER` or `sj JOBID`
 
 ## Example running three do-files consecutively
 
-Note no ampersand at end of nohup line so that the cluster will wait until each batch job is completed before starting the next one. (With an ampersand, the cluster will submit the first batch job, then immediately submit the next one without waiting for the first one to complete, and continue through all three jobs.)
+A Slurm script simply runs its commands one after another (no ampersand needed) -- each `stata-mp -b do ...` line waits for the previous one to complete before starting the next.
 
-File `submit3.csh`
+File `submit3.sh`
 
 ~~~
-#!/bin/tcsh
-#BSUB -W 120
-#BSUB -n 4                     # number of cores (stata-mp has 4)
-#BSUB -R "span[hosts=1]"       # all 4 cores on same node
-#BSUB -J logitfe
-#BSUB -R "rusage[mem=8GB]"     # Specify maximum memory required
-##BSUB -x                      # Use exclusive only if necessary 
-#BSUB -o %J.out
-#BSUB -e %J.err
+#!/bin/bash
+#SBATCH --time=02:00:00
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4      # number of cores (stata-mp has 4)
+#SBATCH --nodes=1              # all 4 cores on same node
+#SBATCH --job-name=logitfe
+#SBATCH --mem=8G               # Specify maximum memory required
+##SBATCH --exclusive           # Use exclusive only if necessary
+#SBATCH --partition=compute
+#SBATCH --output=%x_%j.out
+#SBATCH --error=%x_%j.err
+
 module load stata-are/19
 
-nohup stata-mp -b do code/dataprep.do 
+stata-mp -b do code/dataprep.do
 
-nohup stata-mp -b do code/logitfe-robustness-estimation.do 
+stata-mp -b do code/logitfe-robustness-estimation.do
 
-nohup stata-mp -b do code/logitfe-robustness-tabfig.do 
-
+stata-mp -b do code/logitfe-robustness-tabfig.do
 ~~~
 
 
@@ -64,17 +75,17 @@ As of August 2025, ARE users have access to Stata 18.5 and 19.5. Both are 4-core
 
 Stata is reasonably "backwards-compatible," i.e., code written in earlier versions should run fine in newer versions. This is especially true if you start your do-files and programs (ado-files) with a `version` statement. There may be minor numerical differences in results, for example if a bug has been fixed. You may also get a warning message that you are using an outdated command or syntax, it is a good idea to look into this carefully to see if you really want to do things the old way or if it would be better to update your code. A great example of this is how the syntax for `merge` has evolved over the years.
 
-If you want to call Stata 18.5 specifically, you should include the following in your csh-file:
+If you want to call Stata 18.5 specifically, you should include the following in your `.sh` file:
 
 ~~~~
 
 module is-loaded stata-are/19 && module unload stata-are/19
 module load stata-are/18
 
-nohup stata-mp -b do myDoFile.do 
+stata-mp -b do myDoFile.do
 ~~~~
 
-# User-written commands 
+# User-written commands
 
 It is difficult to install user-written ado-files using the usual tools like `ssc install` and `net install` on the HPC (see https://www.stata.com/support/faqs/web/using-stata-with-proxy-server/). Here are some alternatives.
 
@@ -95,7 +106,7 @@ and you want to install `estout` so that it is accessible to myProject. You are 
 
 1. On your local PC:
 
-  1.a In your myProject folder, create ado, ado/plus, and ado/personal subdirectories 
+  1.a In your myProject folder, create ado, ado/plus, and ado/personal subdirectories
 
   1.b. In your myProject folder, add a `profile.do` file with the following:
 
@@ -121,13 +132,13 @@ sysdir set OLDPLACE ado
 
   1.e. Commit your changes and push to GitHub
 
-2. On the HPC, 
+2. On the HPC,
 
   2.a go to myProject and pull the changes from GitHub
 
-  2.b Start a short interactive session on a compute node, following the instructions under "Interactive job" here: https://hpc.ncsu.edu/Documents/LSF.php
+  2.b Start a short interactive session on a compute node, following the instructions under "Interactive jobs" here: https://hpc.ncsu.edu/RunningJobs/RunningJobs.php
 
-`bsub -Is -n 4 -R "span[hosts=1]" -W 20 bash`
+`srun --pty --ntasks=1 --cpus-per-task=4 --time=00:20:00 --partition=compute bash`
 
   2.c Open an interactive Stata session -- the specific version you call should not matter.
 
@@ -159,6 +170,3 @@ OLDPLACE:  code/ado/
 ado/plus/e/estout.ado
 *! version 3.31  26apr2022  Ben Jann
 ~~~~
-
-
-
