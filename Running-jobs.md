@@ -8,7 +8,7 @@ The script contains directives (`#SBATCH` lines) that affect the amount of memor
 
 For an overview of how these scripts work, see ["Running Jobs on the HPC"](https://hpc.ncsu.edu/RunningJobs/RunningJobs.php) at [https://hpc.ncsu.edu/RunningJobs/RunningJobs.php](https://hpc.ncsu.edu/RunningJobs/RunningJobs.php).
 
-For more detailed explanations of the elements of `.sh` scripts, see the [migration guide](https://hpc.ncsu.edu/RunningJobs/Migration.php) at [https://hpc.ncsu.edu/RunningJobs/Migration.php](https://hpc.ncsu.edu/RunningJobs/Migration.php).
+For more detailed explanations of the elements of `.sh` scripts, see the HPC's [Slurm Batch Script Template](https://hpc.ncsu.edu/RunningJobs/Batch.php) at [https://hpc.ncsu.edu/RunningJobs/Batch.php](https://hpc.ncsu.edu/RunningJobs/Batch.php).
 
 For example scripts for specific applications, see the [software page](https://hpc.ncsu.edu/Software/Software.php) and click through to the particular program (note the `-slurm` suffix used on some MPI/compiler modules to distinguish Slurm-era builds).
 
