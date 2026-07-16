@@ -1,8 +1,6 @@
 > NCSU Hazel is transitioning from LSF to Slurm (all nodes move to Slurm by Dec 16-17, 2026). This page now describes **Slurm**. If you still need the previous LSF instructions, see [LSF-Stata-on-the-HPC](LSF-Stata-on-the-HPC) (archived). For the migration timeline and guidance on which scheduler to use, see [LSF to Slurm transition](LSF-to-Slurm-Transition).
 
-To access Stata on the HPC, make a request through the [access form](https://docs.google.com/forms/d/e/1FAIpQLScApRlOKLNAXAceAmeRzMEHZWjOjWucI2-hEtYZE7oMQZoWAg/viewform)
-
-Note: NCSU's general-access Slurm software page (`https://hpc.ncsu.edu/Software/Apps-slurm.php?app=Stata`) states NC State has not funded a general-pool Stata license -- only a UNCG partner project has one there. This does not affect ARE's `stata-are` module below, which is a separate departmental license, but Stata is not generally available to non-ARE HPC users.
+Stata is available to ARE users through the `stata-are` module. To request access to this module, use this [access form](https://docs.google.com/forms/d/e/1FAIpQLScApRlOKLNAXAceAmeRzMEHZWjOjWucI2-hEtYZE7oMQZoWAg/viewform).
 
 The ARE node's specific Slurm partition/QOS name is not yet published by NCSU as of 2026-07. Don't guess a partition name in your scripts -- run `sa` or `sqos -v` to see the partitions available to you, or ask HPC support (`help@ncsu.edu`) if it's unclear. The examples below use `--partition=compute` as a placeholder; substitute the correct partition once you've confirmed it.
 
@@ -21,7 +19,7 @@ File called `submit.sh` :
 #SBATCH --mem=8G               # Specify maximum memory required
 ##SBATCH --exclusive           # Use exclusive only if necessary
 #SBATCH --job-name=logitfe     # helpful name
-#SBATCH --partition=compute
+#SBATCH --partition=compute    # placeholder - verify your partition's name
 #SBATCH --output=%x_%j.out
 #SBATCH --error=%x_%j.err
 
