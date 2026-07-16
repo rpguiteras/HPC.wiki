@@ -10,6 +10,8 @@ For an overview of how these scripts work, see ["Running Jobs on the HPC"](https
 
 For more detailed explanations of the elements of `.sh` scripts, see the HPC's [Slurm Batch Script Template](https://hpc.ncsu.edu/RunningJobs/Batch.php) at [https://hpc.ncsu.edu/RunningJobs/Batch.php](https://hpc.ncsu.edu/RunningJobs/Batch.php).
 
+For a nice explanation of how the cluster reads and interprets `.sh` scripts, see [What the Cluster Does Automatically](https://hpc.ncsu.edu/RunningJobs/Lifecycle.php) at [https://hpc.ncsu.edu/RunningJobs/Lifecycle.php](https://hpc.ncsu.edu/RunningJobs/Lifecycle.php).
+
 For example scripts for specific applications, see the [software page](https://hpc.ncsu.edu/Software/Software.php) and click through to the particular program (note the `-slurm` suffix used on some MPI/compiler modules to distinguish Slurm-era builds).
 
 Some examples: [MATLAB](https://hpc.ncsu.edu/Software/Apps.php?app=MATLAB),   [R](https://hpc.ncsu.edu/Software/Apps.php?app=R),   [Python](https://hpc.ncsu.edu/Software/Apps.php?app=Python)
