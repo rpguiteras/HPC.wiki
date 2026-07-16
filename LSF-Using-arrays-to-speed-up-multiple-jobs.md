@@ -14,7 +14,7 @@ https://www.hpc.dtu.dk/?page_id=1434
 
 # Stata example
 
-See the files in [`HPC/arrays`](https://github.com/rpguiteras/HPC/tree/6fc69169ab518fe941a838dbc907fa798f6ba56a/arrays): https://github.com/rpguiteras/HPC/tree/6fc69169ab518fe941a838dbc907fa798f6ba56a/arrays
+See the files in [`HPC/arrays-LSF`](https://github.com/rpguiteras/HPC/tree/main/arrays-LSF): https://github.com/rpguiteras/HPC/tree/main/arrays-LSF
 
 In this example, we run 27 simulations with different parameters. Each simulation is split up into 64 pieces, with each piece using 4 cores. (ARE has 4-core Stata on the HPC so a minimum "block size" of 4 cores seems sensible.)
 
@@ -37,7 +37,7 @@ The fact that many jobs may be run at the same instant (within the same second) 
 
 https://github.com/gvegayon/parallel/issues/113
 
-An ado-file with suitably modified code is here: [`bootstrap_bias_correction.ado`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays/bootstrap_bias_correction.ado). 
+An ado-file with suitably modified code is here: [`bootstrap_bias_correction.ado`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays-LSF/bootstrap_bias_correction.ado). 
 
 # Other issues 
 

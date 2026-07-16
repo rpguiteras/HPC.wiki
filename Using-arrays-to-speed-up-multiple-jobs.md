@@ -14,7 +14,7 @@ https://hpc.ncsu.edu/RunningJobs/RunningJobs.php
 
 # Stata example
 
-See the files in [`HPC/arrays`](https://github.com/rpguiteras/HPC/tree/6fc69169ab518fe941a838dbc907fa798f6ba56a/arrays): https://github.com/rpguiteras/HPC/tree/6fc69169ab518fe941a838dbc907fa798f6ba56a/arrays
+See the files in [`HPC/arrays-slurm`](https://github.com/rpguiteras/HPC/tree/main/arrays-slurm): https://github.com/rpguiteras/HPC/tree/main/arrays-slurm
 
 In this example, we run 27 simulations with different parameters. Each simulation is split up into 64 pieces, with each piece using 4 cores. (ARE has 4-core Stata on the HPC so a minimum "block size" of 4 cores seems sensible.)
 
@@ -35,7 +35,7 @@ Third, we write the `.sh` files `sim-Menzel-bsbc-array.sh` and `sim-Menzel-bsbc-
 #SBATCH --nodes=1
 #SBATCH --time=24:00:00
 #SBATCH --mem=4G
-#SBATCH --partition=compute
+#SBATCH --partition=compute      ## ARE's Slurm partition/QOS name is not yet published by NCSU -- confirm with `sa`/`sqos -v` or HPC support before relying on this
 #SBATCH --output=hpc_out/bsbcBeta4_%A_%a.out
 #SBATCH --error=hpc_out/bsbcBeta4_%A_%a.err
 
@@ -44,13 +44,17 @@ module load stata-are/19
 bash ./sim-Menzel-bsbc-array-item.sh $SLURM_ARRAY_TASK_ID
 ~~~
 
-`sim-Menzel-bsbc-array-item.sh` (bash port of the old tcsh per-item script -- `set X=...` becomes `X=...`):
+`sim-Menzel-bsbc-array-item.sh` (bash port of the old tcsh per-item script). It still copies the shared do-file to a per-task temp copy before running Stata, and moves the resulting log into `batch_logs/` afterward -- Stata's `-b do file.do` always logs to `file.log`, so without a unique per-task copy, concurrently-running array tasks (up to 50 at once, per the `%50` throttle above) would race on the same log file:
 
 ~~~
 #!/bin/bash
 IDX="$1"
+DONAME="sim-Menzel-bsbc-simulate-index"
 
-stata-mp -b do sim-menzel-bsbc-simulate-index.do $IDX
+cp "$DONAME.do" "temp/$DONAME-$IDX.do"
+stata-mp -b do "temp/$DONAME-$IDX.do" "$IDX"
+mv "$DONAME-$IDX.log" "batch_logs/$DONAME-$IDX.log"
+rm "temp/$DONAME-$IDX.do"
 ~~~
 
 We submit this array of jobs on the cluster as usual:
@@ -65,7 +69,7 @@ The fact that many jobs may be run at the same instant (within the same second) 
 
 https://github.com/gvegayon/parallel/issues/113
 
-An ado-file with suitably modified code is here: [`bootstrap_bias_correction.ado`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays/bootstrap_bias_correction.ado). 
+An ado-file with suitably modified code is here: [`bootstrap_bias_correction.ado`](https://github.com/rpguiteras/HPC/raw/refs/heads/main/arrays-slurm/bootstrap_bias_correction.ado). 
 
 # Other issues 
 
