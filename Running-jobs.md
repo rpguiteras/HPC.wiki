@@ -54,6 +54,29 @@ sbatch myjob.sh
 
 (no `<` redirect, unlike the old `bsub < script.csh`). Monitor with `squeue -u $USER` or the NCSU wrapper `sj JOBID`.
 
+# Common Slurm filename specifiers
+
+Slurm expands a few `%` symbols in the `--output` and `--error` filenames, which is handy for keeping each job's logs distinct:
+
+| Specifier | What it expands to | Example |
+| --- | --- | --- |
+| `%x` | Job name | `slurm_test_are` |
+| `%j` | Job ID | `12345` |
+| `%u` | User name | `johndoe` |
+| `%A` | Job array master allocation ID | `12340` |
+| `%a` | Job array index / task ID | `3` |
+| `%N` | Main node name | `node001` |
+
+For example:
+
+~~~
+#SBATCH --job-name=slurm_test_are
+#SBATCH --output=%x.%j.out
+#SBATCH --error=%x.%j.err
+~~~
+
+When this job runs (say it gets job ID `12345`), Slurm writes `slurm_test_are.12345.out` and `slurm_test_are.12345.err`. Use `%A` and `%a` instead of `%j` for array jobs so each task gets its own log -- see [Using arrays to speed up multiple jobs](Using-arrays-to-speed-up-multiple-jobs) for an example.
+
 # Advice
 
 * Figure out how much time, how many cores, how much memory, etc., you will need, and then request a reasonable upper bound. Jobs requesting more resources (time, cores, memory) will wait longer in the queue. The `compute` partition's `normal` QOS allows jobs of up to 96 hours (4 days); jobs needing more time can use the `long` QOS (up to 240 hours / 10 days) at possibly lower priority. See `sqos -v` for the full breakdown of partitions and QOS, and `si` for current node/architecture availability.

@@ -30,6 +30,8 @@ module load stata-are/19
 stata-mp -b do code/logitfe-robustness.do
 ~~~
 
+(The `%x`/`%j` in the `--output`/`--error` names expand to the job name and job ID -- see [Common Slurm filename specifiers](Running-jobs#common-slurm-filename-specifiers) on the Running jobs page.)
+
 At HPC prompt:
 
 `sbatch submit.sh`
