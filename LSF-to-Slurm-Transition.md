@@ -25,7 +25,7 @@ NCSU has not published a formal eligibility rule for who must move when. In prac
 
 * Slurm scripts use `#SBATCH` directives and are typically `bash` (`.sh`) rather than the `tcsh` (`.csh`) scripts LSF used, with `sbatch` in place of `bsub` (no `<` redirect needed).
 * NCSU provides convenience wrappers around the raw Slurm commands: `si` (node/architecture availability), `sj JOBID` (job summary, works on array tasks too), `sq --run`/`sq --pend` (your running/pending jobs), `sqos -v` (partitions and QOS limits), and `sa`/`sa --tree` (your available partitions, including partner/departmental ones).
-* Some partition/QOS names -- notably the ARE department's node -- are not yet published anywhere by NCSU as of 2026-07. Don't guess a partition name; run `sa` or `sqos -v` to see what's available to you, or ask HPC support (`help@ncsu.edu`).
+* The ARE department's node has moved to Slurm, where it is named `p_are`. Users with access to the `are` node reach it through the shared `compute_partners` partition -- add `#SBATCH --partition=compute_partners` to your script. See NCSU's [Using partner nodes](https://hpc.ncsu.edu/RunningJobs/PartnerJobs.php). To see all partitions and QOS available to you, run `sa` or `sqos -v`.
 
 # See also
 

@@ -2,7 +2,9 @@
 
 Stata is available to ARE users through the `stata-are` module. To request access to this module, use this [access form](https://docs.google.com/forms/d/e/1FAIpQLScApRlOKLNAXAceAmeRzMEHZWjOjWucI2-hEtYZE7oMQZoWAg/viewform).
 
-The ARE node's specific Slurm partition/QOS name is not yet published by NCSU as of 2026-07. Don't guess a partition name in your scripts -- run `sa` or `sqos -v` to see the partitions available to you, or ask HPC support (`help@ncsu.edu`) if it's unclear. The examples below use `--partition=compute` as a placeholder; substitute the correct partition once you've confirmed it.
+The ARE-only node is now on Slurm, where it is named `p_are`. Users who have been granted access to the `are` node can send a job there by adding `#SBATCH --partition=compute_partners` to their script -- the ARE node is reached through the shared `compute_partners` partition for partner/departmental hardware. For details, see NCSU's [Using partner nodes](https://hpc.ncsu.edu/RunningJobs/PartnerJobs.php). The examples below default to the general `compute` resources (usually more plentiful) and carry a commented-out `## #SBATCH --partition=compute_partners` line; comment out `#SBATCH --partition=compute` and un-comment that line to run on the ARE node instead.
+
+You can confirm your access with the two minimal test scripts in the accompanying code repo, [`test-scripts-slurm`](https://github.com/rpguiteras/HPC/tree/main/test-scripts-slurm): [`test_slurm.sh`](https://github.com/rpguiteras/HPC/blob/main/test-scripts-slurm/test_slurm.sh) checks general Slurm access, and [`test_slurm_are.sh`](https://github.com/rpguiteras/HPC/blob/main/test-scripts-slurm/test_slurm_are.sh) checks access to the ARE node via `compute_partners`.
 
 # Stata examples
 
@@ -17,9 +19,10 @@ File called `submit.sh` :
 #SBATCH --cpus-per-task=4      # number of cores (are stata18 mp has 4)
 #SBATCH --nodes=1              # all 4 cores on same node
 #SBATCH --mem=8G               # Specify maximum memory required
-##SBATCH --exclusive           # Use exclusive only if necessary
+## #SBATCH --exclusive          # Use exclusive only if necessary
 #SBATCH --job-name=logitfe     # helpful name
-#SBATCH --partition=compute    # placeholder - verify your partition's name
+#SBATCH --partition=compute    # general resources (default)
+## #SBATCH --partition=compute_partners  # to use the ARE node (p_are) instead, comment out the line above and un-comment this one
 #SBATCH --output=%x_%j.out
 #SBATCH --error=%x_%j.err
 
@@ -47,8 +50,9 @@ File `submit3.sh`
 #SBATCH --nodes=1              # all 4 cores on same node
 #SBATCH --job-name=logitfe
 #SBATCH --mem=8G               # Specify maximum memory required
-##SBATCH --exclusive           # Use exclusive only if necessary
-#SBATCH --partition=compute
+## #SBATCH --exclusive          # Use exclusive only if necessary
+#SBATCH --partition=compute    # general resources (default)
+## #SBATCH --partition=compute_partners  # to use the ARE node (p_are) instead, comment out the line above and un-comment this one
 #SBATCH --output=%x_%j.out
 #SBATCH --error=%x_%j.err
 
@@ -136,7 +140,7 @@ sysdir set OLDPLACE ado
 
   2.b Start a short interactive session on a compute node, following the instructions under "Interactive jobs" here: https://hpc.ncsu.edu/RunningJobs/RunningJobs.php
 
-`srun --pty --ntasks=1 --cpus-per-task=4 --time=00:20:00 --partition=compute bash`
+`srun --pty --ntasks=1 --cpus-per-task=4 --time=00:20:00 --partition=compute bash`  (swap `--partition=compute` for `--partition=compute_partners` to use the ARE node instead)
 
   2.c Open an interactive Stata session -- the specific version you call should not matter.
 

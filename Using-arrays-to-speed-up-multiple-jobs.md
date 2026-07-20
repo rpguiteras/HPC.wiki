@@ -35,7 +35,7 @@ Third, we write the `.sh` files `sim-Menzel-bsbc-array.sh` and `sim-Menzel-bsbc-
 #SBATCH --nodes=1
 #SBATCH --time=24:00:00
 #SBATCH --mem=4G
-#SBATCH --partition=compute      ## ARE's Slurm partition/QOS name is not yet published by NCSU -- confirm with `sa`/`sqos -v` or HPC support before relying on this
+#SBATCH --partition=compute      ## general resources; this array's concurrency (up to 50 x 4 = 200 cores) far exceeds the ARE node's 16-core limit, so keep it on 'compute' rather than routing to '--partition=compute_partners'
 #SBATCH --output=hpc_out/bsbcBeta4_%A_%a.out
 #SBATCH --error=hpc_out/bsbcBeta4_%A_%a.err
 
