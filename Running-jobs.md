@@ -39,8 +39,8 @@ A basic Slurm script:
 #SBATCH --time=02:00:00
 #SBATCH --mem=8G
 #SBATCH --partition=compute
-#SBATCH --output=%x_%j.out
-#SBATCH --error=%x_%j.err
+#SBATCH --output=%x.%j.out
+#SBATCH --error=%x.%j.err
 
 module load stata-are/19
 stata-mp -b do code/myanalysis.do

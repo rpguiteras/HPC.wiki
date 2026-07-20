@@ -36,8 +36,8 @@ Third, we write the `.sh` files `sim-Menzel-bsbc-array.sh` and `sim-Menzel-bsbc-
 #SBATCH --time=24:00:00
 #SBATCH --mem=4G
 #SBATCH --partition=compute      ## general resources; this array's concurrency (up to 50 x 4 = 200 cores) far exceeds the ARE node's 16-core limit, so keep it on 'compute' rather than routing to '--partition=compute_partners'
-#SBATCH --output=hpc_out/bsbcBeta4_%A_%a.out
-#SBATCH --error=hpc_out/bsbcBeta4_%A_%a.err
+#SBATCH --output=hpc_out/bsbcBeta4.%A.%a.out
+#SBATCH --error=hpc_out/bsbcBeta4.%A.%a.err
 
 module load stata-are/19
 

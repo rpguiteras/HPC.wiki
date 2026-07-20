@@ -23,8 +23,8 @@ File called `submit.sh` :
 #SBATCH --job-name=logitfe     # helpful name
 #SBATCH --partition=compute    # general resources (default)
 ## #SBATCH --partition=compute_partners  # to use the ARE node (p_are) instead, comment out the line above and un-comment this one
-#SBATCH --output=%x_%j.out
-#SBATCH --error=%x_%j.err
+#SBATCH --output=%x.%j.out
+#SBATCH --error=%x.%j.err
 
 module load stata-are/19
 stata-mp -b do code/logitfe-robustness.do
@@ -53,8 +53,8 @@ File `submit3.sh`
 ## #SBATCH --exclusive          # Use exclusive only if necessary
 #SBATCH --partition=compute    # general resources (default)
 ## #SBATCH --partition=compute_partners  # to use the ARE node (p_are) instead, comment out the line above and un-comment this one
-#SBATCH --output=%x_%j.out
-#SBATCH --error=%x_%j.err
+#SBATCH --output=%x.%j.out
+#SBATCH --error=%x.%j.err
 
 module load stata-are/19
 

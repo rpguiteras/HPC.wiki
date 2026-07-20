@@ -83,8 +83,8 @@ For a do-file that creates 32 parallel tasks using 1 core each, or 16 parallel t
 #SBATCH --job-name=simulation   ## convenient name for .out and .err
 #SBATCH --mem=16G               ## Specify maximum memory required
 #SBATCH --partition=compute
-#SBATCH --output=%x_%j.out
-#SBATCH --error=%x_%j.err
+#SBATCH --output=%x.%j.out
+#SBATCH --error=%x.%j.err
 
 module load stata-are/18.5
 
@@ -151,8 +151,8 @@ cap copy "`c(tmpdir)'/__pll`r(pll_id)'_do000`child_num'.log" ///
 #SBATCH --job-name=simulationOneHostTest  ## recognizable name for squeue/sj queries
 #SBATCH --mem=12G                ## Specify maximum memory required
 #SBATCH --partition=compute
-#SBATCH --output=hpc_out/%x_%j.out
-#SBATCH --error=hpc_out/%x_%j.err
+#SBATCH --output=hpc_out/%x.%j.out
+#SBATCH --error=hpc_out/%x.%j.err
 
 module load stata-are/18.5
 
@@ -215,8 +215,8 @@ cmd_list run , parallel processors(`numCoresPerTask')
 #SBATCH --job-name=simulationOneHost      ## recognizable name for squeue/sj queries
 #SBATCH --mem=16G                ## Specify maximum memory required
 #SBATCH --partition=compute
-#SBATCH --output=hpc_out/%x_%j.out
-#SBATCH --error=hpc_out/%x_%j.err
+#SBATCH --output=hpc_out/%x.%j.out
+#SBATCH --error=hpc_out/%x.%j.err
 
 module load stata-are/18.5
 
