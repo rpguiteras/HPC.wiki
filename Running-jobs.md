@@ -88,9 +88,11 @@ When this job runs (say it gets job ID `12345`), Slurm writes `slurm_test_are.12
 * You can reduce turnaround time by breaking up jobs into small pieces. That is, it is easier for the cluster to schedule many small jobs rather than a few large jobs. For example, rather than request one block of 32 cores for 24 hours, you will find your jobs scheduled more quickly if you request 64 separate blocks of 4 cores for 4 hours each.
  Slurm [array jobs](https://hpc.ncsu.edu/RunningJobs/Arrays.php) can help you accomplish this -- and unlike LSF, Slurm arrays support a `%K` throttle to cap how many run at once. See the [Using-arrays-to-speed-up-multiple-jobs](Using-arrays-to-speed-up-multiple-jobs) page on this wiki.
 
-* The ARE-only node is now on Slurm, where it is named `p_are`. If you've been granted access to the `are` node, send a job there by adding `#SBATCH --partition=compute_partners` to your script -- the ARE node is reached through the shared `compute_partners` partition for partner/departmental hardware. See NCSU's [Using partner nodes](https://hpc.ncsu.edu/RunningJobs/PartnerJobs.php) for details. To confirm your access, the accompanying code repo has two minimal test scripts in [`test-scripts-slurm`](https://github.com/rpguiteras/HPC/tree/main/test-scripts-slurm): [`test_slurm.sh`](https://github.com/rpguiteras/HPC/blob/main/test-scripts-slurm/test_slurm.sh) (general Slurm access) and [`test_slurm_are.sh`](https://github.com/rpguiteras/HPC/blob/main/test-scripts-slurm/test_slurm_are.sh) (ARE node via `compute_partners`).
+# ARE node
 
-## Interactive sessions (only when necessary)
+The ARE-only node is now on Slurm, where it is named `p_are`. If you've been granted access to the `are` node, send a job there by adding `#SBATCH --partition=compute_partners` to your script -- the ARE node is reached through the shared `compute_partners` partition for partner/departmental hardware. See NCSU's [Using partner nodes](https://hpc.ncsu.edu/RunningJobs/PartnerJobs.php) for details. To confirm your access, the accompanying code repo has two minimal test scripts in [`test-scripts-slurm`](https://github.com/rpguiteras/HPC/tree/main/test-scripts-slurm): [`test_slurm.sh`](https://github.com/rpguiteras/HPC/blob/main/test-scripts-slurm/test_slurm.sh) (general Slurm access) and [`test_slurm_are.sh`](https://github.com/rpguiteras/HPC/blob/main/test-scripts-slurm/test_slurm_are.sh) (ARE node via `compute_partners`).
+
+# Interactive sessions (only when necessary)
 
 You may occasionally want or need to log in to an interactive prompt. Use `salloc` or `srun --pty bash`, e.g.:
 
