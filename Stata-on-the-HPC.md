@@ -1,6 +1,6 @@
 > NCSU Hazel is transitioning from LSF to Slurm (all nodes move to Slurm by Dec 16-17, 2026). This page now describes **Slurm**. If you still need the previous LSF instructions, see [LSF-Stata-on-the-HPC](LSF-Stata-on-the-HPC) (archived). For the migration timeline and guidance on which scheduler to use, see [LSF to Slurm transition](LSF-to-Slurm-Transition).
 
-Stata is available to ARE users through the `stata-are` module. To request access to this module, use this [access form](https://docs.google.com/forms/d/e/1FAIpQLScApRlOKLNAXAceAmeRzMEHZWjOjWucI2-hEtYZE7oMQZoWAg/viewform).
+StataNow 19.5 and StataNow 18.5 are available to ARE users through the `stata-are` module. To request access to this module, use this [access form](https://docs.google.com/forms/d/e/1FAIpQLScApRlOKLNAXAceAmeRzMEHZWjOjWucI2-hEtYZE7oMQZoWAg/viewform).
 
 The ARE-only node is now on Slurm, where it is named `p_are`. Users who have been granted access to the `are` node can send a job there by adding `#SBATCH --partition=compute_partners` to their script -- the ARE node is reached through the shared `compute_partners` partition for partner/departmental hardware. For details, see NCSU's [Using partner nodes](https://hpc.ncsu.edu/RunningJobs/PartnerJobs.php). The examples below default to the general `compute` resources (usually more plentiful) and carry a commented-out `## #SBATCH --partition=compute_partners` line; comment out `#SBATCH --partition=compute` and un-comment that line to run on the ARE node instead.
 
