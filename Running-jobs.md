@@ -6,7 +6,7 @@ The important thing to understand is that you do not run jobs directly at your l
 
 The script contains directives (`#SBATCH` lines) specifying the resources (memory, time, number of cores, etc.) you are requesting from the cluster.
 
-For an overview of how these scripts work, see ["Running Jobs on the HPC"](https://hpc.ncsu.edu/RunningJobs/RunningJobs.php) at [https://hpc.ncsu.edu/RunningJobs/RunningJobs.php](https://hpc.ncsu.edu/RunningJobs/RunningJobs.php).
+For an overview of how these scripts work, see ["Running Jobs on Slurm"](https://hpc.ncsu.edu/RunningJobs/RunningJobs.php) at [https://hpc.ncsu.edu/RunningJobs/RunningJobs.php](https://hpc.ncsu.edu/RunningJobs/RunningJobs.php).
 
 For more detailed explanations of the elements of `.sh` scripts, see the HPC's [Slurm Batch Script Template](https://hpc.ncsu.edu/RunningJobs/Batch.php) at [https://hpc.ncsu.edu/RunningJobs/Batch.php](https://hpc.ncsu.edu/RunningJobs/Batch.php).
 
