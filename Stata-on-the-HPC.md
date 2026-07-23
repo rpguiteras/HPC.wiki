@@ -12,7 +12,7 @@ File called `submit.sh` :
 #!/bin/bash
 #SBATCH --time=02:00:00        # amount of time (HH:MM:SS)
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=4      # number of cores (are stata18 mp has 4)
+#SBATCH --cpus-per-task=4      # number of cores (ARE stata19 & stata18 have 4)
 #SBATCH --nodes=1              # all 4 cores on same node
 #SBATCH --mem=8G               # Specify maximum memory required
 ## #SBATCH --exclusive          # Use exclusive only if necessary
