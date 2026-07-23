@@ -75,7 +75,7 @@ See [Using parallel and cmd_list on HPC (Stata)](Using-parallel-and-cmd_list-on-
 
 # Versions of Stata
 
-As of August 2025, ARE users have access to Stata 18.5 and 19.5. Both are 4-core MP.
+As of July 2026, ARE users have access to Stata 18.5 and 19.5. Both are 4-core MP.
 
 Stata is reasonably "backwards-compatible," i.e., code written in earlier versions should run fine in newer versions. This is especially true if you start your do-files and programs (ado-files) with a `version` statement. There may be minor numerical differences in results, for example if a bug has been fixed. You may also get a warning message that you are using an outdated command or syntax, it is a good idea to look into this carefully to see if you really want to do things the old way or if it would be better to update your code. A great example of this is how the syntax for `merge` has evolved over the years.
 
@@ -88,6 +88,8 @@ module load stata-are/18
 
 stata-mp -b do myDoFile.do
 ~~~~
+
+There can be a bit of a lag in updating Stata on the HPC (i.e., the between-version updates). If you need the absolute latest update to Stata, contact `cals_are@help.ncsu.edu` to put in a request.
 
 # User-written commands
 
@@ -132,7 +134,13 @@ sysdir set OLDPLACE ado
   [6]  (OLDPLACE)  "code/ado/"
 ~~~
 
-  1.d Install `estout` as usual from SSC
+  1.d Install `estout` as usual from SSC. Then check that `estout` has been installed to the local directory and that it is the version you are expecting:
+
+~~~~
+. which estout
+ado/plus/e/estout.ado
+*! version 3.31  26apr2022  Ben Jann
+~~~~
 
   1.e. Commit your changes and push to GitHub
 
@@ -167,7 +175,7 @@ PERSONAL:  code/ado/personal/
 OLDPLACE:  code/ado/
 ~~~~
 
-  2.d. Check that estout is installed:
+  2.d. Check that estout is installed in the right place and is the right version:
 
 ~~~~
 . which estout
