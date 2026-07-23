@@ -4,7 +4,7 @@
 
 The important thing to understand is that you do not run jobs directly at your login prompt. Rather, you write a Slurm batch script to handle running your job and then submit that script to the cluster.
 
-The script contains directives (`#SBATCH` lines) that affect the amount of memory, time, and cores you are requesting from the cluster, etc.
+The script contains directives (`#SBATCH` lines) specifying the resources (memory, time, number of cores, etc.) you are requesting from the cluster.
 
 For an overview of how these scripts work, see ["Running Jobs on the HPC"](https://hpc.ncsu.edu/RunningJobs/RunningJobs.php) at [https://hpc.ncsu.edu/RunningJobs/RunningJobs.php](https://hpc.ncsu.edu/RunningJobs/RunningJobs.php).
 
