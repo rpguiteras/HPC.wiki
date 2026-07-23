@@ -75,7 +75,7 @@ For example:
 #SBATCH --error=%x.%j.err
 ~~~
 
-When this job runs (say it gets job ID `12345`), Slurm writes `slurm_test_are.12345.out` and `slurm_test_are.12345.err`. Use `%A` and `%a` instead of `%j` for array jobs so each task gets its own log -- see [Using arrays to speed up multiple jobs](Using-arrays-to-speed-up-multiple-jobs) for an example.
+When this job runs (say it gets job ID `12345`), Slurm writes `slurm_test_are.12345.out` and `slurm_test_are.12345.err`. If you are using [arrays](Using-arrays-to-speed-up-multiple-jobs), use `%A` and `%a` instead of `%j` so each task in the array gets its own log -- see [Using arrays to speed up multiple jobs](Using-arrays-to-speed-up-multiple-jobs) for an example.
 
 # Advice
 
@@ -83,9 +83,8 @@ When this job runs (say it gets job ID `12345`), Slurm writes `slurm_test_are.12
 
     You should request slightly _less_ than the maximum capacity of a machine just to be on the safe side. For example, as noted [here](https://hpc.ncsu.edu/Documents/memory.php), the OS uses some memory so, for example, if you want to be sure your job will fit on a 128GB machine you should request no more than 120GB. If you are going to be using close to the full capacity of a machine you should use `--exclusive` in your `.sh` script.
 
-* Be sure you are using Unix-style EOL. GitHub usually handles this conversion pretty well. Or, in Notepad++, switch `Windows (CR LF)` to `Unix (LF)` (Edit - EOL Conversion - Unix (LF)). A `.sh` script with Windows line endings will fail with a `bad interpreter` error since the shebang line (`#!/bin/bash`) won't be parsed correctly.
-
-* You can reduce turnaround time by breaking up jobs into small pieces. That is, it is easier for the cluster to schedule many small jobs rather than a few large jobs. For example, rather than request one block of 32 cores for 24 hours, you will find your jobs scheduled more quickly if you request 64 separate blocks of 4 cores for 4 hours each.
+* Be sure you are using Unix-style EOL. A `.sh` script with Windows line endings will fail with a `bad interpreter` error since the first line (`#!/bin/bash`) won't be parsed correctly. GitHub usually handles this conversion pretty well. Or, in Notepad++, switch `Windows (CR LF)` to `Unix (LF)` (Edit - EOL Conversion - Unix (LF)). Other text editors (e.g., VS Code) have similar options.
+* You can reduce turnaround time by breaking up jobs into small pieces. That is, it is easier for the cluster to schedule many small jobs rather than a few large jobs. For example, rather than request one block of 32 cores for 24 hours, you will find your jobs scheduled more quickly if you request 64 separate blocks of 4 cores for 4 hours each. Jobs scheduled for under 2 hours additionally get access to `compute_partners` nodes.
  Slurm [array jobs](https://hpc.ncsu.edu/RunningJobs/Arrays.php) can help you accomplish this -- and unlike LSF, Slurm arrays support a `%K` throttle to cap how many run at once. See the [Using-arrays-to-speed-up-multiple-jobs](Using-arrays-to-speed-up-multiple-jobs) page on this wiki.
 
 # ARE node
