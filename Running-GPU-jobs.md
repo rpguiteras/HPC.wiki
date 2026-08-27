@@ -15,6 +15,10 @@ Most work on Hazel uses only CPUs, and the scripts on [Running jobs](Running-job
 
 If any two of these disagree, Slurm **rejects the job immediately at submission**. It does not quietly substitute something that would have worked. That is the single biggest difference from asking for CPUs, and most of this page is about getting these four right.
 
+In practice you do not have to weigh all four settings independently. For ordinary GPU work there are only two combinations worth knowing, and this page calls them **lanes**: the **partner lane** and the **general lane**. A lane is a matched set -- a partition, the QOS that goes with it, and the GPU models that QOS allows. Pick the lane first and the rest follows; `--account` is the same either way. What decides the choice is almost always how long your job needs to run: the partner lane is capped at 2 hours, the general lane at 3 days. The next section gives a complete, working script for each.
+
+("Lane" is our own shorthand for that combination, not official Slurm or NCSU terminology -- you will not find it in NCSU's documentation.)
+
 # Two scripts that work
 
 Start from one of these rather than writing a GPU script from scratch. Replace `UNITYID` with your Unity ID (so the account looks like `jsmith_gpu`).
