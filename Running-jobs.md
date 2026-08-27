@@ -46,13 +46,24 @@ module load stata-are/19
 stata-mp -b do code/myanalysis.do
 ~~~
 
+Most of those lines explain themselves, but two are worth spelling out, because LSF had a single setting where Slurm has two:
+
+* `--ntasks` is how many *separate copies* of your program to run.
+* `--cpus-per-task` is how many cores *each copy* may use.
+
+For almost all work in economics -- Stata MP, R, Python, MATLAB -- you are running **one** program that uses several cores, so you want `--ntasks=1` together with `--cpus-per-task=N`, exactly as in the example above. You only want `--ntasks` above 1 if your program uses MPI to run as several communicating processes, which is uncommon outside large simulation code.
+
+This distinction matters beyond the core count. If your script sets `OMP_NUM_THREADS`, set it from `$SLURM_CPUS_PER_TASK` and not from `$SLURM_NTASKS` -- the latter is 1 for an ordinary threaded job, which would quietly confine your work to one core while the cores you reserved sit idle.
+
+One other line deserves a note: `--mem=8G` is a hard limit under Slurm rather than a request, and a job that exceeds it is killed. See [Memory is now enforced](LSF-to-Slurm-Transition#memory-is-now-enforced).
+
 Submit it with:
 
 ~~~
 sbatch myjob.sh
 ~~~
 
-(no `<` redirect, unlike the old `bsub < script.csh`). Monitor with `squeue -u $USER` or the NCSU wrapper `sj JOBID`.
+(no `<` redirect, unlike the old `bsub < script.csh`). Monitor a running job with `squeue -u $USER` or the NCSU wrapper `sj JOBID`. Once it has finished, `seff JOBID` summarises what it actually used -- see [Advice](#advice) below.
 
 # Common Slurm filename specifiers
 
@@ -81,11 +92,31 @@ When this job runs (say it gets job ID `12345`), Slurm writes `slurm_test_are.12
 
 * Figure out how much time, how many cores, how much memory, etc., you will need, and then request a reasonable upper bound. Jobs requesting more resources (time, cores, memory) will wait longer in the queue. The `compute` partition's `normal` QOS allows jobs of up to 96 hours (4 days); jobs needing more time can use the `long` QOS (up to 240 hours / 10 days) at possibly lower priority. See `sqos -v` for the full breakdown of partitions and QOS, and `si` for current node/architecture availability.
 
-    You should request slightly _less_ than the maximum capacity of a machine just to be on the safe side. For example, as noted [here](https://hpc.ncsu.edu/Documents/memory.php), the OS uses some memory so, for example, if you want to be sure your job will fit on a 128GB machine you should request no more than 120GB. If you are going to be using close to the full capacity of a machine you should use `--exclusive` in your `.sh` script.
+    The easiest way to find out what to request is to look at what a job actually used. After a job finishes, run:
 
-* Be sure you are using Unix-style EOL. A `.sh` script with Windows line endings will fail with a `bad interpreter` error since the first line (`#!/bin/bash`) won't be parsed correctly. GitHub usually handles this conversion pretty well. Or, in Notepad++, switch `Windows (CR LF)` to `Unix (LF)` (Edit - EOL Conversion - Unix (LF)). Other text editors (e.g., VS Code) have similar options.
+    ~~~
+    seff 123456
+    ~~~
+
+    on its job ID. It prints, in a few lines, how much wall time the job used against what it asked for, how efficiently it used its cores, and its peak memory. Resubmit with numbers a comfortable margin above those. Two cautions: measure from a **full-length** run, since a short test is dominated by fixed start-up costs and will make the job look far less efficient than it really is; and be less aggressive about trimming memory than time, because a job that runs over its memory limit is killed outright (see [Memory is now enforced](LSF-to-Slurm-Transition#memory-is-now-enforced)) whereas one that finishes early simply releases the node. The longer form, `sacct -j 123456 --format=JobID,State,ExitCode,Elapsed,MaxRSS,ReqMem`, gives the same information per job step.
+
+    You should request slightly _less_ than the maximum capacity of a machine just to be on the safe side. For example, as noted [here](https://hpc.ncsu.edu/Documents/memory.php), the OS uses some memory so, for example, if you want to be sure your job will fit on a 128GB machine you should request no more than 120GB. If you are going to be using close to the full capacity of a machine you should use `--exclusive` in your `.sh` script. (That advice is for CPU jobs only -- do **not** use `--exclusive` for a GPU job, where it buys you nothing but a longer wait. See [Running GPU jobs](Running-GPU-jobs).)
+
+* Be sure you are using Unix-style EOL. A `.sh` script with Windows line endings will fail with a `bad interpreter` error since the first line (`#!/bin/bash`) won't be parsed correctly. In Notepad++, switch `Windows (CR LF)` to `Unix (LF)` (Edit - EOL Conversion - Unix (LF)). Other text editors (e.g., VS Code) have similar options.
+
+    Git will fix this for you, but only if you `git clone` **on the cluster**. If instead you clone on Windows and then copy the files across -- a mapped drive, WinSCP, `scp` -- you get Windows line endings, because Git's usual Windows setting (`core.autocrlf=true`) deliberately puts CRLF in the files on your PC. This is the most common way to hit `bad interpreter` despite doing everything else right. To check a script and fix it once it is on the cluster:
+
+    ~~~
+    file myjob.sh              # says "CRLF line terminators" if it needs fixing
+    sed -i 's/\r$//' myjob.sh  # strips them, editing the file in place
+    ~~~
+
 * You can reduce turnaround time by breaking up jobs into small pieces. That is, it is easier for the cluster to schedule many small jobs rather than a few large jobs. For example, rather than request one block of 32 cores for 24 hours, you will find your jobs scheduled more quickly if you request 64 separate blocks of 4 cores for 4 hours each. Jobs scheduled for under 2 hours additionally get access to `compute_partners` nodes.
  Slurm [array jobs](https://hpc.ncsu.edu/RunningJobs/Arrays.php) can help you accomplish this -- and unlike LSF, Slurm arrays support a `%K` throttle to cap how many run at once. See the [Using-arrays-to-speed-up-multiple-jobs](Using-arrays-to-speed-up-multiple-jobs) page on this wiki.
+
+# GPU jobs
+
+Everything above describes ordinary CPU jobs, which is what almost all work in ARE needs. If you are running something that requires a GPU -- a machine-learning model, a document-extraction tool, anything built on PyTorch or TensorFlow -- the script needs four extra settings that have to agree with each other, and getting any one of them wrong means the job is refused at submission rather than queued. That is a short topic of its own: see [Running GPU jobs](Running-GPU-jobs).
 
 # ARE node
 
