@@ -4,7 +4,7 @@
 
 Most work on Hazel uses only CPUs, and the scripts on [Running jobs](Running-jobs) are all you need. Some work -- running or training a machine-learning model, some image and text processing, some simulation -- runs much faster on a GPU. Hazel has GPUs, but you have to ask for one explicitly, and asking correctly is fussier than asking for CPUs.
 
-**The one thing to know before you start:** a GPU job has four settings that all have to agree with each other.
+**The one thing to know before you start:** a GPU job has four settings that all have to be consistent with each other.
 
 | Setting | What it means |
 | --- | --- |
