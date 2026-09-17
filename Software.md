@@ -54,9 +54,9 @@ pip config set global.cache-dir "/share/$GROUP/$USER/pip/cache"
 ~~~
 
 
-Even so some programs may try to cache files in `$HOME`
+Even so, some programs may try to cache files in `$HOME` and these may require some searching for a solution.
 
-For Rust cache
+For example, Rust cache
 
 https://stackoverflow.com/a/62801744
 
