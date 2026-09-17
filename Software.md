@@ -32,13 +32,19 @@ For an example of how to address this in Stata, see [User-Written Commands](http
 
 Be sure to check the HPC resource page for the program you are using. For example, the [HPC R page](https://hpc.ncsu.edu/Software/Apps.php?app=R) discusses installing R packages through Conda (the method they recommend) or `install.packages`.
 
-# Notes on installing software
+# Do not use your home directory for applications or modules
 
-Set pip and conda installation directories to share, home will fill up quickly
+Your `home` directory has constraints on space (15 GB) *and* number of files (10,000). It is very easy to run into either or both of these constraints. See [Home Directory Quota](https://hpc.ncsu.edu/Storage/Quotas.php) for a more detailed explanation: https://hpc.ncsu.edu/Storage/Quotas.php
 
-https://hpc.ncsu.edu/Software/Apps.php?app=Conda
+There are two key things you need to do to avoid this problem:
 
+First, install software to `usrapps`. See [https://hpc.ncsu.edu/Storage/Storage.php#usrapps](https://hpc.ncsu.edu/Storage/Storage.php#usrapps)
 
+Second, set your pip and conda caches to `share`.
+
+Conda: see ["Loading and initializing Conda"](https://hpc.ncsu.edu/Software/Apps.php?app=Conda#loading) at https://hpc.ncsu.edu/Software/Apps.php?app=Conda#loading
+
+Pip: see ["Prevent pip and Python from filling up your home directory"](https://hpc.ncsu.edu/Software/Apps.php?app=Python#pip-cache) at https://hpc.ncsu.edu/Software/Apps.php?app=Python#pip-cache
 
 https://hpc.ncsu.edu/Software/python_cache_directory.php
 
@@ -47,7 +53,6 @@ mkdir -p /share/$GROUP/$USER/pip/cache
 pip config set global.cache-dir "/share/$GROUP/$USER/pip/cache"
 ~~~
 
-https://hpc.ncsu.edu/Storage/Quotas.php
 
 Even so some programs may try to cache files in `$HOME`
 
