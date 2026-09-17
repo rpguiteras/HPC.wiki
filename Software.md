@@ -1,4 +1,6 @@
-[https://hpc.ncsu.edu/Software/Software.php](https://hpc.ncsu.edu/Software/Software.php)
+Start here: [https://hpc.ncsu.edu/Software/Software.php](https://hpc.ncsu.edu/Software/Software.php)
+
+If you want to install software, go here next: [https://hpc.ncsu.edu/Software/install_faq.php](https://hpc.ncsu.edu/Software/install_faq.php) 
 
 # Software available by default
 
