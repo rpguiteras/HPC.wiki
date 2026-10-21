@@ -139,6 +139,8 @@ sinfo -N -h -p gpu,gpu_partners -O StateLong:30,Gres:120,GresUsed:120
 
 That prints one line per GPU machine: its state, the GPUs it has (`Gres`), and the GPUs already in use (`GresUsed`). Nodes listed as `idle` or `mixed` can take a new job; nodes listed as `allocated`, `down`, or `drained` cannot. NCSU also provides a friendlier wrapper, `si --gpus`.
 
+You can do something a bit fancier where you write a wrapper script that checks which GPU type has the most free GPUs at that moment, and then feeds that into your batch script. See [gpu-marker](https://github.com/rpguiteras/HPC/tree/main/gpu-marker) for an example, especially: [convert_pdf_marker.sh](https://raw.githubusercontent.com/rpguiteras/HPC/refs/heads/main/gpu-marker/convert_pdf_marker.sh), which is the wrapper script; [pick_gpu_type.py](https://github.com/rpguiteras/HPC/blob/main/gpu-marker/pick_gpu_type.py) which checks GPU capacity; and [run_marker.sh](https://github.com/rpguiteras/HPC/blob/main/gpu-marker/run_marker.sh), which is the actual `SBATCH` script.
+
 # You get the whole GPU to yourself
 
 You do **not** need to do anything special to avoid sharing a GPU with another user. Asking for `--gres=gpu:l40s:1` hands you one entire physical GPU, isolated from everyone else on that machine.
