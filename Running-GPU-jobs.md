@@ -38,7 +38,7 @@ Start from one of these rather than writing a GPU script from scratch. Replace `
 #SBATCH --cpus-per-task=8
 #SBATCH --nodes=1
 ### keep time under 02:00:00 for partner lane
-#SBATCH --time=01:59:00
+#SBATCH --time=01:30:00
 #SBATCH --mem=32G
 #SBATCH --output=%x.%j.out
 #SBATCH --error=%x.%j.err
