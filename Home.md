@@ -64,13 +64,15 @@ Specific topics
 
 8. [Running GPU jobs](Running-GPU-jobs)
 
-9. [Stata-specific material](Stata-on-the-HPC)
+9. [Examples of GPU tasks on the HPC](Examples-of-GPU-tasks-on-the-HPC)
 
-10. [Using arrays to speed up multiple jobs](Using-arrays-to-speed-up-multiple-jobs)
+10. [Stata-specific material](Stata-on-the-HPC)
 
-11. [LSF to Slurm transition](LSF-to-Slurm-Transition)
+11. [Using arrays to speed up multiple jobs](Using-arrays-to-speed-up-multiple-jobs)
 
-12. [Archived LSF material](Archived-LSF-Material)
+12. [LSF to Slurm transition](LSF-to-Slurm-Transition)
+
+13. [Archived LSF material](Archived-LSF-Material)
 
 
 

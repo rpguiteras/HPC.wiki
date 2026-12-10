@@ -194,6 +194,7 @@ This prints how much of your requested time, memory, and CPU the job used. See [
 # See also
 
 * [Running jobs](Running-jobs) -- ordinary CPU jobs, `#SBATCH` basics, filename specifiers, and general advice.
+* [Examples of GPU tasks on the HPC](Examples-of-GPU-tasks-on-the-HPC) -- worked examples, with links to the scripts.
 * [Software](Software) -- loading modules and setting up your own environments.
 * [LSF to Slurm transition](LSF-to-Slurm-Transition) -- timeline and the LSF-to-Slurm directive mapping.
 * NCSU's [Running Jobs documentation](https://hpc.ncsu.edu/RunningJobs/RunningJobs.php) at [https://hpc.ncsu.edu/RunningJobs/RunningJobs.php](https://hpc.ncsu.edu/RunningJobs/RunningJobs.php).
