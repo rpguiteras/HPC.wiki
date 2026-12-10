@@ -6,6 +6,8 @@ Most work on Hazel uses only CPUs, and the scripts on [Running jobs](Running-job
 
 This page provides an introduction, see HPC's [GPU Jobs with Slurm](https://hpc.ncsu.edu/RunningJobs/Gpu.php) page for more details: [https://hpc.ncsu.edu/RunningJobs/Gpu.php](https://hpc.ncsu.edu/RunningJobs/Gpu.php).
 
+If you are already familiar with the basics of GPU jobs but want to see some examples, go to [Examples of GPU tasks on the HPC](Examples-of-GPU-tasks-on-the-HPC).
+
 **The one thing to know before you start:** a GPU job has four settings that all have to be consistent with each other.
 
 | Setting | What it means |
